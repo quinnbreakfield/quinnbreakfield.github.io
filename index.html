@@ -1,22 +1,68 @@
----
-layout: default
-title: Home
-description: Video game architect. Software developer. Graphic designer. Cybersecurity enthusiast.
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio</title>
 
-<!-- Hero -->
-<section aria-labelledby="l-hero">
-    <div>
-        <h1 class="hero" id="l-hero">Hello. <span class="no-wrap">I'm Quinn.</span></h1>
-        <p class="narrow">
-            At heart, I appreciate the art of design and spend much of my time building games.
-            Other times, you can find me tinkering with Python, Java, or the web dev trinity.
-        </p>
-        <div class="redirects">
-            <a href="{{ '/projects/' | relative_url }}" class="btn">
-                My projects
-                <svg class="i-true" aria-hidden="true"><use href="{{ '/resources/icon-direct.svg#i-direct' | relative_url }}"></use></svg>
-            </a>
-        </div>
-    </div>
-</section>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Spline+Sans:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/x-icon" href="/resources/favicon.ico">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="/scripts/perlin.js" defer></script>
+    <script src="/scripts/main.js" defer></script>
+</head>
+<body>
+
+    <div class="background"></div>
+    <div class="grid"></div>
+
+    <nav></nav>
+
+    <main>
+
+        <section>
+
+            <!-- Hero -->
+            <header>
+
+                <h1>Hello. I'm Quinn.</h1>
+                <p>
+                    At heart, I appreciate the art of design and spend much of my time building games.
+                    Other times, you can find me tinkering with Python, Java, or the web dev trinity.
+                </p>
+                <div class="redirects">
+                    <a class="btn" href="#">
+                        My projects
+                        <svg class="i-true" aria-hidden="true"><use href="/resources/icon-direct.svg#i-direct"></use></svg>
+                    </a>
+                </div>
+
+            </header>
+
+            <header>
+
+                <h1>Hello. I'm Quinn.</h1>
+                <p>
+                    At heart, I appreciate the art of design and spend much of my time building games.
+                    Other times, you can find me tinkering with Python, Java, or the web dev trinity.
+                </p>
+                <div class="redirects">
+                    <a class="btn" href="#">
+                        My projects
+                        <svg class="i-true" aria-hidden="true"><use href="/resources/icon-direct.svg#i-direct"></use></svg>
+                    </a>
+                </div>
+
+            </header>
+
+        </section>
+
+    </main>
+
+    <footer>Footer.</footer>
+
+</body>
+</html>
