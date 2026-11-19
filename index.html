@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Spline+Sans:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Spline+Sans:wght@300..700&display=swap" rel="stylesheet">
 
     <link rel="icon" type="image/x-icon" href="/resources/favicon.ico">
     <link rel="stylesheet" href="/styles/main.css">
@@ -16,53 +16,82 @@
 </head>
 <body>
 
-    <div class="background"></div>
-    <div class="grid"></div>
+    <!-- Decorations -->
+    <div>
+        <div class="gradient"></div>
+        <div class="grid"></div>
+        <div class="grain"></div>
+        <div class="whiteout"></div>
+    </div>
 
-    <nav></nav>
+    <div class="scroll-box">
 
-    <main>
+        <nav></nav>
 
-        <section>
+        <main>
 
-            <!-- Hero -->
-            <header>
+            <section>
 
-                <h1>Hello. I'm Quinn.</h1>
-                <p>
-                    At heart, I appreciate the art of design and spend much of my time building games.
-                    Other times, you can find me tinkering with Python, Java, or the web dev trinity.
-                </p>
-                <div class="redirects">
-                    <a class="btn" href="#">
-                        My projects
-                        <svg class="i-true" aria-hidden="true"><use href="/resources/icon-direct.svg#i-direct"></use></svg>
-                    </a>
-                </div>
+                <!-- Hero -->
+                <header>
 
-            </header>
+                    <h1>Hello. <span>I'm Quinn.</span></h1>
+                    <p>
+                        At heart, I appreciate the art of design and spend much of my time architecting games and websites.
+                        Other times, you can find me experimenting with Python, Java, or the web dev trinity.
+                    </p>
+                    <div class="redirects">
+                        <a class="btn" href="#">
+                            My projects
+                            <svg aria-hidden="true"><use href="/resources/icon-down.svg#i-down"></use></svg>
+                        </a>
+                    </div>
 
-            <header>
+                    <img
+                            src="/resources/graphic-lily.png"
+                            alt="Monochrome lily"
+                            class="g-absolute"
+                            style="
+                                height: clamp(8rem, 6rem + 32vw, 40rem);
+                                transform:
+                                    translateX(-50%)
+                                    translateZ(-0.5px)
+                                    scale(1.5)
+                                    translateX(clamp(2rem, -2rem + 32vw, var(--w) * 0.30))
+                                    translateY(clamp(12rem, 24rem - 20vw, 15rem));
+                            "
+                    >
 
-                <h1>Hello. I'm Quinn.</h1>
-                <p>
-                    At heart, I appreciate the art of design and spend much of my time building games.
-                    Other times, you can find me tinkering with Python, Java, or the web dev trinity.
-                </p>
-                <div class="redirects">
-                    <a class="btn" href="#">
-                        My projects
-                        <svg class="i-true" aria-hidden="true"><use href="/resources/icon-direct.svg#i-direct"></use></svg>
-                    </a>
-                </div>
+                </header>
 
-            </header>
+                <article class="frame align-r">
 
-        </section>
+                    <h2>Tremble</h2>
+                    <p>
+                        You called into the depths of the night. And the night called back. Coming soon on Steam. Available on all desktop operating systems.
+                    </p>
+                    <div class="redirects">
+                        <a class="btn" href="#">
+                            Wishlist on Steam
+                            <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
+                        </a>
+                    </div>
 
-    </main>
+                </article>
 
-    <footer>Footer.</footer>
+                <article class="frame align-l">
+
+
+
+                </article>
+
+            </section>
+
+        </main>
+
+        <footer>Footer.</footer>
+
+    </div>
 
 </body>
 </html>
