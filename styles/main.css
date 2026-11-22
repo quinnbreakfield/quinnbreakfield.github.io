@@ -1,14 +1,14 @@
+/* ===================================
+        CORE ELEMENTS
+=================================== */
+
+/*region (Core)*/
 :root {
-    --w: 100rem; /* Main width */
-    --P: clamp(0.8rem, 2vw, 4rem);; /* Main padding */
-
-    --G: 12rem; /* Section gaps */
-    --g: 2rem; /* Article gaps */
-    --p: clamp(0.4rem, 1vw, 2rem); /* Article padding */
-
-    --s: clamp(0.5rem, -1rem + 1vw, 1rem);
-    --t: 100ms; /* Animation time */
-    --d: 0px; /* Debug */
+    --main-padding: clamp(1rem, 8vw, 4rem);
+    --section-gap: 12rem;
+    --article-gap: 2rem;
+    --shadow-size: clamp(0.5rem, -1rem + 4vw, 1rem);
+    --anim-time: 100ms;
 
     --accent: #DB3700;
     --secondary: #BD2F00;
@@ -22,116 +22,115 @@
 }
 
 html {
-    background: var(--light);
+    background:
+            radial-gradient(var(--light) 20%, rgb(from var(--bone) r g b / 0.5) 100%) fixed,
+            var(--light);
 }
 
 body {
-    display: grid;
-    grid-template-rows: 1fr auto;
-
-    min-height: 100vh;
-    min-height: 100lvh;
+    height: 100vh;
+    height: 100dvh;
     margin: 0;
+
+    padding: var(--main-padding);
+    box-sizing: border-box;
 
     overflow-x: hidden;
     timeline-scope: --page;
 }
 
 .scroll-box {
-    height: 100vh;
-    height: 100lvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+
+    background: var(--light);
+    box-shadow: 0 0 1rem 1rem rgb(from var(--deep) r g b / 0.08);
+}
+
+.page-scroll {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--article-gap);
+    padding-top: var(--article-gap);
+
     overflow-y: auto;
-
-    transform-style: preserve-3d;
-    perspective: 1px;
-
     scroll-timeline: --page block;
 }
+/*endregion*/
 
-body, .scroll-box, main, section, article, header {
-    transform-style: preserve-3d;
-}
+/* ===================================
+        STRUCTURES
+=================================== */
 
-/* ARTICLE ELEMENTS */
-
+/*region (Structures)*/
 main {
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
-    gap: var(--G); /* Gaps between sections */
-
-    padding: var(--P);
+    gap: var(--section-gap); /* Gap between sections */
 }
 
 section {
     display: flex;
     align-items: center;
     flex-flow: column nowrap;
-    gap: var(--G); /* Distance between articles */
+    gap: var(--section-gap); /* Gap between articles */
+    padding: 0 calc(var(--main-padding) * 1.5); /* Space between the edge and the content */
+    box-sizing: border-box;
 
     width: 100%;
-    max-width: var(--w);
-    padding: 0;
 }
 
 article, header {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    gap: var(--article-gap); /* Gap between article/header items */
+}
+
+header.auto, article.auto {
+    grid-auto-columns: auto;
+    align-items: flex-start;
+}
+
+article > div, header > div {
     display: flex;
     flex-flow: column nowrap;
     align-items: flex-start;
     justify-content: center;
-    gap: var(--g); /* Distance between content */
+    gap: var(--article-gap); /* Vertical gap between content items */
 
     box-sizing: border-box;
-    padding: calc(var(--p) * 8) calc(var(--p) * 8);
+    padding: calc(var(--main-padding) * 1.5) 0; /* Distance between top/bottom edges and content */
 
     width: 100%;
 }
+/*endregion*/
 
-article {
-    background: var(--light);
-}
+/* ===================================
+        NAVIGATION, FOOTER
+=================================== */
 
-article.frame {
-    width: max(60%, 36rem);
-    max-width: 100%;
-    min-height: 80vh;
-    min-height: 80lvh;
-}
-
-article.align-r {
-    align-self: flex-end;
-}
-
-article.align-l {
-    align-self: flex-start;
-}
-
-.hr {
-    --m: clamp(7rem, 1rem + 2vw, 8rem);
-    margin-top: calc(var(--m) - var(--G));
-    margin-bottom: calc(var(--m) - var(--G));
-}
-
-/* NAVIGATION, FOOTER */
-
+/*region (Navigation, footer)*/
 nav, footer {width: 100%;}
 nav {
-    position: sticky;
-    top: 0;
     height: 4rem;
-
-    background: var(--light);
-    z-index: 1;
 }
+/*endregion*/
 
-/* BUTTONS */
+/* ===================================
+        BUTTONS
+=================================== */
 
+/*region (Buttons)*/
 .redirects {
     display: flex;
     flex-flow: row wrap;
     justify-content: flex-start;
     align-items: center;
-    gap: var(--g);
+    gap: var(--article-gap);
 }
 
 .redirects a {
@@ -145,7 +144,6 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
     gap: 0.4rem;
 
     color: var(--deep);
@@ -155,132 +153,98 @@ nav {
     border-radius: 2rem;
 
     transition:
-            box-shadow var(--t) ease-out,
-            border var(--t) ease-out,
-            color var(--t) ease-out,
-            background var(--t) ease-out;
+            box-shadow var(--anim-time) ease-out,
+            border-color var(--anim-time) ease-out,
+            color var(--anim-time) ease-out,
+            background var(--anim-time) ease-out;
 }
 
 .btn:not(:disabled):hover, .btn:focus-visible {
     color: var(--light);
     background: var(--deep);
-    border: 1px solid var(--deep);
+    border-color: var(--deep);
     box-shadow: 0 0 1rem .1rem rgb(from var(--bone) r g b / 0.5);
 }
+/*endregion*/
 
-/* IMAGES */
+/* ===================================
+        IMAGES
+=================================== */
 
-img.g-absolute {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    filter: drop-shadow(calc(var(--s) * 0.5) var(--s) calc(var(--s) * 1.2) rgb(from var(--grey) r g b / 0.4));
+/*region (Images)*/
+img {
+    height: 40rem;
+    filter: drop-shadow(calc(var(--shadow-size) * 0.5) var(--shadow-size) calc(var(--shadow-size) * 1.2) rgb(from var(--grey) r g b / 0.4));
 }
+/*endregion*/
 
-/* ICONS */
+/* ===================================
+        ICONS
+=================================== */
 
+/*region (Icons)*/
 svg {
     display: block;
     width: var(--dimensions);
     height: var(--dimensions);
     fill: currentColor;
-    transition: var(--t) fill ease-out;
+    transition: var(--anim-time) fill ease-out;
 }
+/*endregion*/
 
-/* BACKGROUND DECOR */
+/* ===================================
+        BACKGROUND DECOR
+=================================== */
 
+/*region (Background decor)*/
 @keyframes scroll-progress {
     to {transform: translateY(-60px);}
 }
 
-.gradient {
+.decor > * {
     position: fixed;
     inset: 0;
-
-    width: 100vw;
-    height: 100vh;
-    height: 100lvh;
-
-    background-image: radial-gradient(var(--light) 80%, rgb(from var(--bone) r g b / 0.5) 100%);
-    background-size: cover;
-    z-index: -4;
+    pointer-events: none;
 }
 
-.grid {
-    position: fixed;
-    inset: 0;
-
-    width: 100vw;
-    height: 100vh;
-    height: 100lvh;
-
+.d-grid {
     background-size: 80px 60px;
     background-image:
             linear-gradient(to right, var(--bone) 2px, transparent 1px),
             linear-gradient(to bottom, var(--bone) 1px, transparent 1px);
-    z-index: -3;
 
+    z-index: -2;
     animation: scroll-progress linear forwards;
     animation-timeline: --page;
 }
 
-.grain {
+.d-grain {
     position: fixed;
-    inset: 0;
-
-    width: 100vw;
-    height: 100vh;
-    height: 100lvh;
-
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600' viewBox='0 0 800 800'%3E%3Crect width='100%25' height='100%25' fill='%230e0e10'/%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.000' numOctaves='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.20'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-    background-size: cover;
-
-    opacity: 0.05;
-
     z-index: -1;
-}
 
-.whiteout {
-    position: fixed;
-    inset: 0;
-
-    width: 100vw;
-    height: 100vh;
-    height: 100lvh;
-
-    background-image: radial-gradient(var(--light) 60%, transparent 100%);
+    background-image:
+            radial-gradient(var(--light) 50%, transparent 100%),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1600' viewBox='0 0 800 800'%3E%3Cg opacity='0.1'%3E%3Crect width='100%25' height='100%25' fill='%230e0e10'/%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.000' numOctaves='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.20'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/g%3E%3C/svg%3E");
     background-size: cover;
-    z-index: -2;
 }
+/*endregion*/
 
-/* TYPE */
+/* ===================================
+        TYPE
+=================================== */
 
-h1, h2 {
-    font-family: "Noto Serif", sans-serif;
-    font-weight: 400;
-    font-optical-sizing: auto;
-    font-style: normal;
-}
+/*region (Type)*/
+h1, h2 {font-family: "Noto Serif", serif; font-weight: 400;}
+p {font-family: "Libre Franklin", sans-serif; font-weight: 450;}
+.btn {font-family: "Spline Sans", sans-serif; font-weight: 400;}
+/*endregion*/
 
-p {
-    font-family: "Libre Franklin", sans-serif;
-    font-weight: 450;
-}
+/* ===================================
+        TEXT
+=================================== */
 
-.btn {
-    font-family: "Spline Sans", sans-serif;
-    font-weight: 400;
-}
-
-.hr {
-    font-family: "Noto Serif", serif;
-    font-weight: 400;
-}
-
-/* TEXT */
-
+/*region (Text)*/
 :is(p, h1, h2, a) {margin: 0; line-height: 1.8;}
-
 h1 {--sz: clamp(2rem, 1.8rem + 5vw, 6.4rem)}
 h2 {--sz: clamp(1.8rem, 0.8rem + 5vw, 6.0rem)}
 p {--sz: clamp(1.1rem, 0.7rem + 1vw, 1.2rem)}
@@ -295,37 +259,27 @@ h1, h2 {
 
 p {
     font-size: var(--sz);
+    max-width: max(32ch, 50%);
     color: var(--deep);
-    max-width: max(32ch, 40%);
 }
 
-a {
+.btn {
     font-size: var(--sz);
     line-height: 1.2;
 }
 
 span {white-space: nowrap}
+/*endregion*/
 
-.hr {
-    display: flex;
-    align-items: center;
-    text-align: center;
+/* ===================================
+        DEBUG
+=================================== */
 
-    width: 24rem;
-    max-width: 100%;
-    font-size: var(--sz);
-    line-height: 1.0;
-    color: var(--deep);
-}
-
-.hr::before, .hr::after {content: ''; flex: 1; border-bottom: 1px solid var(--grey)}
-.hr:not(:empty)::before {margin-right: .8rem}
-.hr:not(:empty)::after {margin-left: .8rem}
-
-/* DEBUG */
-
-main {outline: var(--d) dotted green;}
-section {outline: var(--d) solid green;}
-article, header {outline: var(--d) solid blue;}
-article *, header * {outline: var(--d) solid orange;}
-div {outline: var(--d) solid grey;}
+/*region (Debug)*/
+.debug main {outline: 1px dotted green}
+.debug section {outline: 1px solid green}
+.debug :is(nav, footer) {outline: 1px solid purple}
+.debug :is(article, header) {outline: 1px solid blue}
+.debug :is(article *, header *) {outline: 1px solid orange}
+.debug :is(article > div, header > div) {outline: 1px solid grey}
+/*endregion*/
