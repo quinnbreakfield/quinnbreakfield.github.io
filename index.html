@@ -11,85 +11,77 @@
 
     <link rel="icon" type="image/x-icon" href="/resources/favicon.ico">
     <link rel="stylesheet" href="/styles/main.css">
-    <script src="/scripts/perlin.js" defer></script>
     <script src="/scripts/main.js" defer></script>
 </head>
 <body>
 
     <!-- Decorations -->
-    <div>
-        <div class="gradient"></div>
-        <div class="grid"></div>
-        <div class="grain"></div>
-        <div class="whiteout"></div>
+    <div class="decor">
+        <div class="d-grid"></div>
+        <div class="d-grain"></div>
     </div>
 
     <div class="scroll-box">
 
         <nav></nav>
 
-        <main>
+        <div class="page-scroll">
 
-            <section>
+            <main>
 
-                <!-- Hero -->
-                <header>
+                <section>
 
-                    <h1>Hello. <span>I'm Quinn.</span></h1>
-                    <p>
-                        At heart, I appreciate the art of design and spend much of my time architecting games and websites.
-                        Other times, you can find me experimenting with Python, Java, or the web dev trinity.
-                    </p>
-                    <div class="redirects">
-                        <a class="btn" href="#">
-                            My projects
-                            <svg aria-hidden="true"><use href="/resources/icon-down.svg#i-down"></use></svg>
-                        </a>
-                    </div>
+                    <!-- Hero -->
+                    <header class="auto">
 
-                    <img
-                            src="/resources/graphic-lily.png"
-                            alt="Monochrome lily"
-                            class="g-absolute"
-                            style="
-                                height: clamp(8rem, 6rem + 32vw, 40rem);
-                                transform:
-                                    translateX(-50%)
-                                    translateZ(-0.5px)
-                                    scale(1.5)
-                                    translateX(clamp(2rem, -2rem + 32vw, var(--w) * 0.30))
-                                    translateY(clamp(12rem, 24rem - 20vw, 15rem));
-                            "
-                    >
+                        <div>
 
-                </header>
+                            <h1>Hello. <span>I'm Quinn.</span></h1>
+                            <p>
+                                At heart, I appreciate the art of design and spend much of my time architecting games and websites.
+                                Other times, you can find me experimenting with Python, Java, or the web dev trinity.
+                            </p>
+                            <div class="redirects">
+                                <a class="btn" href="#">
+                                    My projects
+                                    <svg aria-hidden="true"><use href="/resources/icon-down.svg#i-down"></use></svg>
+                                </a>
+                            </div>
 
-                <article class="frame align-r">
+                        </div>
 
-                    <h2>Tremble</h2>
-                    <p>
-                        You called into the depths of the night. And the night called back. Coming soon on Steam. Available on all desktop operating systems.
-                    </p>
-                    <div class="redirects">
-                        <a class="btn" href="#">
-                            Wishlist on Steam
-                            <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
-                        </a>
-                    </div>
+                        <img src="/resources/graphic-lily.png" alt="Lily">
 
-                </article>
+                    </header>
 
-                <article class="frame align-l">
+                    <header>
 
+                        <div>
 
+                            <h1>Tremble</h1>
+                            <p>
+                                You called into the depths of the night. And the night called back. Coming soon on Steam. Playable on all operating systems.
+                            </p>
+                            <div class="redirects">
+                                <a class="btn" href="#">
+                                    My projects
+                                    <svg aria-hidden="true"><use href="/resources/icon-down.svg#i-down"></use></svg>
+                                </a>
+                            </div>
 
-                </article>
+                        </div>
 
-            </section>
+                        <div></div>
 
-        </main>
+                    </header>
 
-        <footer>Footer.</footer>
+                </section>
+
+            </main>
+
+            <footer>A</footer>
+
+        </div>
 
     </div>
 
