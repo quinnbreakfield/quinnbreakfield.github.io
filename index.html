@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Miranda+Sans:ital,wght@0,400..700;1,400..700&family=Spline+Sans:wght@300..700&family=Taviraj:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Trirong:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400&family=Libre+Franklin:wght@500&family=Taviraj:wght@400;500&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/resources/favicon.ico">
     <link rel="stylesheet" href="/styles/main.css">
     <script src="/scripts/main.js" defer></script>
@@ -25,13 +25,13 @@
 
                     <div>
 
-                        <h2>Hello. <span class="no-wrap">I'm Quinn.</span></h2>
+                        <h1>Hello. <span class="no-wrap">I'm Quinn.</span></h1>
                         <p>
                             At heart, I appreciate the art of design and spend much of my time architecting games and websites.
                             Other times, you can find me experimenting with Python, Java, or the web dev trinity.
                         </p>
                         <div class="redirects">
-                            <a class="btn" href="#">
+                            <a class="btn" href="#bookmark-projects">
                                 My Projects
                                 <svg aria-hidden="true"><use href="/resources/icon-down.svg#i-down"></use></svg>
                             </a>
@@ -39,7 +39,7 @@
 
                     </div>
 
-                    <img class="wide-only" src="/resources/graphic-lily.png" alt="Pink lily">
+                    <img class="wide-only" src="/resources/graphic-lily.png" width="1600" height="2486" alt="">
 
                 </header>
 
@@ -48,13 +48,13 @@
             <section>
 
                 <div class="hr">
-                    <h1>Recent Work</h1>
+                    <h2 id="bookmark-projects">Recent Work</h2>
                 </div>
 
                 <article class="grid-02-05">
 
                     <figure>
-                        <img src="/resources/graphic-alarm.png" alt="Alarm clock">
+                        <img src="/resources/graphic-alarm.png" width="621" height="806" loading="lazy" alt="">
                     </figure>
 
                     <div>
@@ -64,9 +64,10 @@
                             Coming soon on Steam. Playable on all operating systems.
                         </p>
                         <div class="redirects">
-                            <a class="btn">
+                            <span class="btn">
                                 Coming Soon
-                            </a>
+                                <svg aria-hidden="true"><use href="/resources/icon-wait.svg#i-hourglass"></use></svg>
+                            </span>
                         </div>
                     </div>
 
@@ -75,7 +76,7 @@
                 <article class="grid-02-05">
 
                     <figure>
-                        <img src="/resources/graphic-gramophone.png" alt="Antique gramophone">
+                        <img src="/resources/graphic-gramophone.png" width="1051" height="1752" loading="lazy" alt="">
                     </figure>
 
                     <div>
@@ -89,10 +90,12 @@
                             <a class="btn" href="https://store.steampowered.com/app/4217680/You_Belong_Here/" target="_blank">
                                 Play on Steam
                                 <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
+                                <span class="sr">(opens in new tab)</span>
                             </a>
                             <a class="btn" href="https://www.youtube.com/watch?v=yjwflHs6Nbw" target="_blank">
                                 Watch Trailer
                                 <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
+                                <span class="sr">(opens in new tab)</span>
                             </a>
                         </div>
                     </div>
@@ -102,7 +105,7 @@
                 <article class="grid-02-05">
 
                     <figure>
-                        <img src="/resources/graphic-lamp.png" alt="Lit lamp">
+                        <img src="/resources/graphic-lamp.png" width="905" height="1429" loading="lazy" alt="">
                     </figure>
 
                     <div>
@@ -116,19 +119,77 @@
                             <a class="btn" href="https://store.steampowered.com/app/3404410/The_New_Apartment/" target="_blank">
                                 Play on Steam
                                 <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
+                                <span class="sr">(opens in new tab)</span>
                             </a>
                             <a class="btn" href="https://www.youtube.com/watch?v=llPejHdxhPc" target="_blank">
                                 Watch Trailer
                                 <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
+                                <span class="sr">(opens in new tab)</span>
                             </a>
                         </div>
                     </div>
 
                 </article>
 
+            </section>
+
+            <section>
+
                 <div class="hr">
-                    <h1>Other Projects</h1>
+                    <h2>Other Projects</h2>
                 </div>
+
+                <article class="grid-start">
+
+                    <h3 class="title-sm text-icon"><a href="https://youtube.com/playlist?list=PLVokARXe-gge82phiN4VDclw__-Lo7gPH" target="_blank">
+                        Found <span class="no-wrap">Footage<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
+                        <span class="sr">(opens in new tab)</span>
+                    </a></h3>
+                    <p>
+                        An explorer records the Backrooms, a viral location known for its chilling atmosphere, garnering over 1 million views from the footage.
+                    </p>
+
+                </article>
+
+                <article class="grid-start">
+
+                    <h3 class="title-sm text-icon"><a href="https://github.com/antiweevil/obscure-usb/" target="_blank">
+                        Obscure <span class="no-wrap">USB<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
+                        <span class="sr">(opens in new tab)</span>
+                    </a></h3>
+                    <p>
+                        A program that generates BadUSB payloads.
+                        On execution, it establishes a secure reverse shell between a Linux machine and a Windows target.
+                    </p>
+
+                </article>
+
+                <article class="grid-start">
+
+                    <h3 class="title-sm text-icon"><a href="https://euclidean.itch.io/dream-like-dread/" target="_blank">
+                        Dream-like <span class="no-wrap">Dread<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
+                        <span class="sr">(opens in new tab)</span>
+                    </a></h3>
+                    <p>
+                        Hide from an entity that chases you through a dreamy neighborhood.
+                        Will you survive the five minutes alone, or will the figure catch you, waking you from the nightmare?
+                    </p>
+
+                </article>
+
+                <article class="grid-start">
+
+                    <h3 class="title-sm text-icon"><a href="https://www.youtube.com/watch?v=uSe8hGnAJkE" target="_blank">
+                        Turkey <span class="no-wrap">Terminator<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
+                        <span class="sr">(opens in new tab)</span>
+                    </a></h3>
+                    <p>
+                        A fast-paced, fun infinite runner game, starring a turkey!
+                        Jump over obstacles and run from a hunter. Explore dozens of environments!
+                        <span class="hint">(Retired from Google Play)</span>
+                    </p>
+
+                </article>
 
             </section>
 
