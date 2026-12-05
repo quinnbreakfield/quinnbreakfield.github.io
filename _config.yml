@@ -1,0 +1,6 @@
+description: >-
+  Video game architect. Software developer. Graphic designer. Cybersecurity enthusiast.
+baseurl: ""
+url: "https://www.twisted.games"
+
+exclude: [qbreak.iml]
