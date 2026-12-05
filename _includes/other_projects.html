@@ -1,0 +1,17 @@
+{% for project in site.data.other_projects %}
+{% assign last_word = project.title | split: ' ' | last %}
+{% assign first_words_size = project.title.size | minus: last_word.size %}
+<article class="grid-start">
+
+    <h3 class="title-sm text-icon"><a href="{{ project.url }}" target="_blank">
+        {{ project.title | slice: 0, first_words_size }}<span class="no-wrap">{{ last_word }}<svg aria-hidden="true"><use href="{{ '/resources/icon-external.svg#i-open' | relative_url }}"></use></svg></span>
+        <span class="sr-only">(opens in new tab)</span>
+    </a></h3>
+    <p>
+        {{ project.description }}
+        {% if project.hint %}<span class="hint">{{ project.hint }}</span>{% endif %}
+    </p>
+
+</article>
+
+{% endfor %}

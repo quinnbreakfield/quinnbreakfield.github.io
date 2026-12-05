@@ -1,201 +1,135 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio</title>
+---
+layout: default
+title: Portfolio
+description: Video game architect. Software developer. Graphic designer. Cybersecurity enthusiast.
+---
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400&family=Libre+Franklin:wght@500&family=Taviraj:wght@400;500&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="/resources/favicon.ico">
-    <link rel="stylesheet" href="/styles/main.css">
-    <script src="/scripts/main.js" defer></script>
-</head>
-<body>
+<!-- Hero -->
+<section id="bookmark-hero" aria-labelledby="l-hero">
 
-        <nav></nav>
+    <header class="grid-12-07">
 
-        <main>
+        <div>
 
-            <section>
+            <h1 id="l-hero">Hello. <span class="no-wrap">I'm Quinn.</span></h1>
+            <p>
+                At heart, I appreciate the art of design and spend much of my time architecting games and websites.
+                Other times, you can find me experimenting with Python, Java, or the web dev trinity.
+            </p>
+            <div class="redirects">
+                <a class="btn" href="#bookmark-projects">
+                    My Projects
+                    <svg aria-hidden="true"><use href="{{ '/resources/icon-down.svg#i-down' | relative_url }}"></use></svg>
+                </a>
+            </div>
 
-                <!-- Hero -->
-                <header class="grid-12-07">
+        </div>
 
-                    <div>
+        <img class="wide-only" src="{{ '/resources/graphic-lily.png' | relative_url }}" width="1600" height="2486" alt="">
 
-                        <h1>Hello. <span class="no-wrap">I'm Quinn.</span></h1>
-                        <p>
-                            At heart, I appreciate the art of design and spend much of my time architecting games and websites.
-                            Other times, you can find me experimenting with Python, Java, or the web dev trinity.
-                        </p>
-                        <div class="redirects">
-                            <a class="btn" href="#bookmark-projects">
-                                My Projects
-                                <svg aria-hidden="true"><use href="/resources/icon-down.svg#i-down"></use></svg>
-                            </a>
-                        </div>
+    </header>
 
-                    </div>
+</section>
 
-                    <img class="wide-only" src="/resources/graphic-lily.png" width="1600" height="2486" alt="">
+<!-- Recent work -->
+<section id="bookmark-projects" aria-labelledby="l-projects">
 
-                </header>
+    <h2 class="hr" id="l-projects">Recent Work</h2>
 
-            </section>
+    <!-- Projects -->
+    {% include projects.html %}
 
-            <section>
+</section>
 
-                <div class="hr">
-                    <h2 id="bookmark-projects">Recent Work</h2>
-                </div>
+<!-- Other projects -->
+<section aria-labelledby="l-other-projects">
 
-                <article class="grid-02-05">
+    <h2 class="hr" id="l-other-projects">Other Projects</h2>
 
-                    <figure>
-                        <img src="/resources/graphic-alarm.png" width="621" height="806" loading="lazy" alt="">
-                    </figure>
+    <!-- Projects -->
+    {% include other_projects.html %}
 
-                    <div>
-                        <h3>Tremble</h3>
-                        <p>
-                            You called into the depths of the night. And the night called back.
-                            Coming soon on Steam. Playable on all operating systems.
-                        </p>
-                        <div class="redirects">
-                            <span class="btn">
-                                Coming Soon
-                                <svg aria-hidden="true"><use href="/resources/icon-wait.svg#i-hourglass"></use></svg>
-                            </span>
-                        </div>
-                    </div>
+</section>
 
-                </article>
+<!-- About -->
+<section id="bookmark-about" aria-labelledby="l-about">
 
-                <article class="grid-02-05">
+    <h2 class="hr" id="l-about">About Me</h2>
 
-                    <figure>
-                        <img src="/resources/graphic-gramophone.png" width="1051" height="1752" loading="lazy" alt="">
-                    </figure>
+    <article class="flex-column">
 
-                    <div>
-                        <h3>You Belong Here</h3>
-                        <p>
-                            Family man Philip Oakes wakes with a piercing headache, unable to remember his past.
-                            Dazed, he explores an old home, receiving guidance from a caller on the phone.
-                            As Philip walks through the familiar rooms, he uncovers a reality better left forgotten.
-                        </p>
-                        <div class="redirects">
-                            <a class="btn" href="https://store.steampowered.com/app/4217680/You_Belong_Here/" target="_blank">
-                                Play on Steam
-                                <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
-                                <span class="sr">(opens in new tab)</span>
-                            </a>
-                            <a class="btn" href="https://www.youtube.com/watch?v=yjwflHs6Nbw" target="_blank">
-                                Watch Trailer
-                                <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
-                                <span class="sr">(opens in new tab)</span>
-                            </a>
-                        </div>
-                    </div>
+        <h3>A love for creating</h3>
+        <p>
+            I have always had a passion for creating things.
+            There is a unique satisfaction in fixing a pesky bug, coding a video game event, and designing a website.
+            At the heart of these issues is a large degree of tedium. But they are incredibly rewarding.
+            Not because the tasks are monumental on their own, but because they contribute to a larger goal and vision.
+            And through my experience with projects in different mediums, I continue to grow.
+            I mature both in that skill and as a designer.
+        </p>
 
-                </article>
+    </article>
 
-                <article class="grid-02-05">
+    <article class="flex-column">
 
-                    <figure>
-                        <img src="/resources/graphic-lamp.png" width="905" height="1429" loading="lazy" alt="">
-                    </figure>
+        <h3>Simplicity as an ideal</h3>
+        <p>
+            The last thing anyone wants to feel is overwhelmed.
+            A good design is effective. A great design is simultaneously effective and simple.
+            "Form follows function" is the motto I stand by, and it's evident in all my work.
+            Design is an art, yes, but it is also a thought process.
+            Considering the different ways a product may be used is essential to creating something intuitive and universal.
+            Keeping the thoughts and motives of the user in mind drives user-centered design.
+        </p>
 
-                    <div>
-                        <h3>The New Apartment</h3>
-                        <p>
-                            Waking from the sofa, a man groggily prepares for work in the morning.
-                            Yet, he swears there is something "off" about the place, reporting the occasional footstep or whisper.
-                            As the man searches for the source of these sounds, he finds himself in the center of something much more sinister.
-                        </p>
-                        <div class="redirects">
-                            <a class="btn" href="https://store.steampowered.com/app/3404410/The_New_Apartment/" target="_blank">
-                                Play on Steam
-                                <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
-                                <span class="sr">(opens in new tab)</span>
-                            </a>
-                            <a class="btn" href="https://www.youtube.com/watch?v=llPejHdxhPc" target="_blank">
-                                Watch Trailer
-                                <svg aria-hidden="true"><use href="/resources/icon-open.svg#i-open"></use></svg>
-                                <span class="sr">(opens in new tab)</span>
-                            </a>
-                        </div>
-                    </div>
+    </article>
 
-                </article>
+    <article class="flex-column">
 
-            </section>
+        <h3>Ready to adapt</h3>
+        <p>
+            It's unknown how the technology of the future will shape daily life.
+            But I'm prepared to adapt accordingly. AI has caused a major panic for many developers, rightfully so.
+            There's no doubt it will transform the landscape of our economy and society.
+            Currently, I approach AI cautiously, respecting its uses, but heeding the concerns many critics present.
+            To me, AI should be a tool, not a crutch. I use it to critique my designs, not make them.
+            For instance, I initially sketched the structure of this website, and all the text was drafted by me.
+            A person. One capable of the occasional spelling <span class="wavy">misatke</span>.
+            Though this website was largely coded by hand, AI did help with bug fixes and inform decisions along the way.
+        </p>
 
-            <section>
+    </article>
 
-                <div class="hr">
-                    <h2>Other Projects</h2>
-                </div>
+</section>
 
-                <article class="grid-start">
+<!-- Call to action -->
+<section id="bookmark-contact" aria-labelledby="l-contact">
 
-                    <h3 class="title-sm text-icon"><a href="https://youtube.com/playlist?list=PLVokARXe-gge82phiN4VDclw__-Lo7gPH" target="_blank">
-                        Found <span class="no-wrap">Footage<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
-                        <span class="sr">(opens in new tab)</span>
-                    </a></h3>
-                    <p>
-                        An explorer records the Backrooms, a viral location known for its chilling atmosphere, garnering over 1 million views from the footage.
-                    </p>
+    <h2 class="hr" id="l-contact">Contact Me</h2>
 
-                </article>
+    <article class="grid-02-05">
 
-                <article class="grid-start">
+        <img class="wide-only" src="{{ '/resources/graphic-eucalyptus.png' | relative_url }}" width="1359" height="2335" loading="lazy" alt="">
 
-                    <h3 class="title-sm text-icon"><a href="https://github.com/antiweevil/obscure-usb/" target="_blank">
-                        Obscure <span class="no-wrap">USB<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
-                        <span class="sr">(opens in new tab)</span>
-                    </a></h3>
-                    <p>
-                        A program that generates BadUSB payloads.
-                        On execution, it establishes a secure reverse shell between a Linux machine and a Windows target.
-                    </p>
+        <div>
 
-                </article>
+            <h3>Any questions?</h3>
+            <p>
+                Send me a message with any questions, comments, concerns, or requests. I'll get back to you as soon as I can.
+            </p>
+            <div class="redirects">
+                <a class="btn" href="mailto:quinnbreakfield@gmail.com">
+                    Email Me
+                    <svg aria-hidden="true"><use href="{{ '/resources/icon-open.svg#i-open' | relative_url }}"></use></svg>
+                </a>
+                <a class="btn" href="#">
+                    Download Resume
+                    <svg aria-hidden="true"><use href="{{ '/resources/icon-open.svg#i-open' | relative_url }}"></use></svg>
+                </a>
+            </div>
 
-                <article class="grid-start">
+        </div>
 
-                    <h3 class="title-sm text-icon"><a href="https://euclidean.itch.io/dream-like-dread/" target="_blank">
-                        Dream-like <span class="no-wrap">Dread<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
-                        <span class="sr">(opens in new tab)</span>
-                    </a></h3>
-                    <p>
-                        Hide from an entity that chases you through a dreamy neighborhood.
-                        Will you survive the five minutes alone, or will the figure catch you, waking you from the nightmare?
-                    </p>
+    </article>
 
-                </article>
-
-                <article class="grid-start">
-
-                    <h3 class="title-sm text-icon"><a href="https://www.youtube.com/watch?v=uSe8hGnAJkE" target="_blank">
-                        Turkey <span class="no-wrap">Terminator<svg aria-hidden="true"><use href="/resources/icon-external.svg#i-open"></use></svg></span>
-                        <span class="sr">(opens in new tab)</span>
-                    </a></h3>
-                    <p>
-                        A fast-paced, fun infinite runner game, starring a turkey!
-                        Jump over obstacles and run from a hunter. Explore dozens of environments!
-                        <span class="hint">(Retired from Google Play)</span>
-                    </p>
-
-                </article>
-
-            </section>
-
-        </main>
-
-        <footer>A</footer>
-
-</body>
-</html>
+</section>
