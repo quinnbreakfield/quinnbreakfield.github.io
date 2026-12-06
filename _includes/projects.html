@@ -1,13 +1,16 @@
 {% for project in site.data.projects %}
 <article class="grid-02-05">
 
-    {% assign url = project.image.id | prepend: '/resources/graphic-' | append: '.png' | relative_url %}
+    {% assign url = project.image.id | prepend: '/resources/graphic-' | append: '.webp' | relative_url %}
     <figure>
         <img src="{{ url }}" width="{{ project.image.width }}" height="{{ project.image.height }}" loading="lazy" alt="">
     </figure>
 
     <div>
-        <h3>{{ project.title }}</h3>
+        <div class="flex-entry">
+            <h3>{{ project.title }}</h3>
+            {% include tags.html project=project %}
+        </div>
         <p>
             {{ project.description }}
         </p>
