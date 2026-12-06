@@ -7,6 +7,7 @@
 
 :root {
     --accent: #5C7557;
+    --accent-dark: color-mix(in srgb, var(--accent), black 20%);
     --deep: #292929;
     --grey: #686F78;
     --silver: #B2B7BC;
@@ -14,7 +15,7 @@
     --shadow: 0 0 1rem rgb(from var(--grey) r g b / .5);
     --anim-time: 100ms;
 
-    --section-gap: 8rem;
+    --section-gap: 6rem;
     --article-width: 84rem;
     --main-padding: clamp(1rem, 2.5vw, 2rem);
     --regular-gap: clamp(1rem, .4rem + 4vw, 2rem);
@@ -47,7 +48,7 @@ main {
 
 section {
     width: 100%;
-    row-gap: calc(var(--section-gap) / 2); /* Gap between articles */
+    row-gap: var(--section-gap); /* Gap between articles */
 }
 
 article, header {
@@ -60,14 +61,12 @@ article, header {
     max-width: var(--article-width);
     padding: var(--main-padding);
     row-gap: var(--regular-gap); /* Vertical gap between items */
-    column-gap: calc(var(--regular-gap) * 3.50); /* Horizontal gap between items */
+    column-gap: calc(var(--regular-gap) * 4); /* Horizontal gap between items */
 }
 
 .grid-12-07 { grid-auto-columns: 12fr 7fr; }
 .grid-02-05 { grid-auto-columns: 2fr 5fr; }
-.grid-03-02 { grid-auto-columns: 3fr 2fr; }
 .grid-start { align-items: start; }
-.grid-reorder > h3 { grid-column: 2; }
 
 article > div, header > div, .flex-entry {
     display: flex;
@@ -107,7 +106,7 @@ footer {
     align-items: center;
 
     padding: calc(var(--regular-gap) / 2) var(--main-padding); /* Same side padding as main */
-    margin-top: var(--regular-gap);
+    margin-top: calc(var(--regular-gap) * 2);
 
     border-top: 1px solid var(--silver);
 }
@@ -122,7 +121,7 @@ nav {
     z-index: 1;
 
     padding: calc(var(--regular-gap) / 2) var(--main-padding); /* Same side padding as main */
-    margin-bottom: var(--regular-gap);
+    margin-bottom: calc(var(--regular-gap) * 2);
 
     background: var(--light);
     border-bottom: 1px solid var(--silver);
@@ -173,9 +172,8 @@ nav ul, footer > div {
     transition: background var(--anim-time) ease-out;
 }
 
-.btn[href]:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent), black 20%); }
-.btn[href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn:not([href]) { border-color: var(--grey); background: none; color: var(--grey); }
+.btn[href]:focus-visible { background: var(--accent-dark); outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ===================================
         IMAGES, ICONS
@@ -209,8 +207,8 @@ svg {
 h1, h2, h3 { font-family: "Taviraj", serif; }
 p, nav a, .btn, .tags { font-family: "Work Sans", sans-serif; }
 
-h1, .btn, nav a { font-weight: 500; }
-h2, h3, p { font-weight: 400; }
+h1, .btn { font-weight: 500; }
+h2, h3, p, nav a { font-weight: 400; }
 
 /* ===================================
         TEXT
@@ -225,8 +223,6 @@ p, nav a { line-height: 1.8; }
 h2, .hint, .tags { color: var(--grey); }
 .tags time { color: var(--accent); }
 p { text-wrap: pretty; }
-
-.wavy { text-decoration: underline wavy var(--silver) 1px; }
 .no-wrap { white-space: nowrap; }
 
 a { text-decoration: none; color: var(--deep); }
@@ -234,12 +230,10 @@ a { text-decoration: none; color: var(--deep); }
     transition: color var(--anim-time) ease-out, text-decoration-color var(--anim-time) ease-out;
     text-decoration: underline wavy 1px transparent;
 }
-.text-icon a:is(:hover, :focus-visible) { color: var(--accent); }
-.text-icon a:focus-visible { outline: none; text-decoration-color: var(--accent); }
+.text-icon a:focus-visible { color: var(--accent); outline: none; text-decoration-color: var(--accent); }
 
 nav a { color: var(--grey); transition: color var(--anim-time) ease-out; }
-nav a:is(:hover, :focus-visible) { color: var(--deep); }
-nav a:focus-visible { outline: none; }
+nav a:focus-visible { color: var(--deep); outline: none; }
 nav a:focus-visible::after {
     content: '';
     position: absolute;
@@ -247,12 +241,12 @@ nav a:focus-visible::after {
     outline: 1px solid var(--deep);
 }
 
-h1 { font-size: clamp(2.80rem, 2.60rem + 5vw, 7.20rem); }
+h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
 h2, p, .tags { font-size: clamp(0.80rem, 0.70rem + 2vw, 1.30rem); }
 .info-sm { font-size: clamp(0.60rem, 0.30rem + 2vw, 1.10rem); }
-h3 { font-size: clamp(2.20rem, 1.80rem + 4.00vw, 5.20rem); }
-.title-sm { font-size: clamp(1.00rem, 0.80rem + 5vw, 3.80rem); }
-.btn, nav a { font-size: clamp(0.70rem, 0.60rem + 2vw, 1.10rem); }
+h3 { font-size: clamp(2.20rem, 1.20rem + 5vw, 5.20rem); }
+.title-sm { font-size: clamp(1.00rem, 0.70rem + 5vw, 3.60rem); }
+.btn, nav a { font-size: clamp(0.80rem, 0.50rem + 2vw, 1.10rem); }
 
 /* ===================================
         ACCESSIBILITY
@@ -280,25 +274,31 @@ h3 { font-size: clamp(2.20rem, 1.80rem + 4.00vw, 5.20rem); }
     :root { --anim-time: 0ms; }
 }
 
+/* Hover-supported devices */
+@media (hover: hover) {
+    .text-icon a:hover { color: var(--accent); }
+    .btn[href]:hover { background: var(--accent-dark); }
+    nav a:hover { color: var(--deep); }
+}
+
 /* Square layout */
-@media (54rem < width <= 72rem) {
+@media (56rem < width <= 70rem) {
     .grid-12-07, .grid-02-05 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     h1 { font-size: clamp(4.00rem, 1.5rem + 5vw, 5.80rem); }
-    h3 { font-size: clamp(3.00rem, 0.2rem + 5vw, 3.80rem); }
-    .title-sm { font-size: clamp(2.20rem, 0.1rem + 4vw, 3.00rem); }
+    h3 { font-size: clamp(3.00rem, 0.4rem + 6vw, 4.20rem); }
+    .title-sm { font-size: clamp(2.20rem, 0.3rem + 6vw, 3.60rem); }
 }
 
 /* Compact layout */
-@media (width <= 54rem) {
+@media (width <= 56rem) {
     .wide-only { display: none; }
 
     article, header { grid-auto-flow: row; }
-    article:has(> img) { row-gap: calc(var(--regular-gap) * 2); /* Gap between image and other items */ }
+    article:has(> img) { row-gap: calc(var(--regular-gap) * 3); /* Gap between image and other items */ }
     article > img {
-        width: min(70%, 20rem);
+        width: min(60%, 20rem);
         justify-self: center;
     }
-    .grid-reorder > h3 { grid-column: auto; }
 
     h1 { font-weight: 400; }
     p {
@@ -308,16 +308,9 @@ h3 { font-size: clamp(2.20rem, 1.80rem + 4.00vw, 5.20rem); }
     }
 
     nav ul {
-        justify-content: space-evenly;
-        column-gap: calc(var(--regular-gap) / 2); /* Gap between navigation items */
-        padding: 0;
+        justify-content: space-between;
+        column-gap: 0; /* Gap between navigation items */
     }
-    nav a:focus-visible::after { inset: 0; }
-}
-
-/* Narrow layouts */
-@media (width <= 24rem) {
-    .no-wrap { white-space: normal; }
 }
 
 {% if jekyll.environment == "development" %}
