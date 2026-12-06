@@ -1,4 +1,4 @@
-{% for project in site.data.other_projects %}
+{% for project in site.data.archived_projects %}
 {% assign last_word = project.title | split: ' ' | last %}
 {% assign first_words_size = project.title.size | minus: last_word.size %}
 <article class="grid-start">
