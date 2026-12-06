@@ -1,0 +1,6 @@
+<ul class="flex-row tags" role="list">
+    <li><time datetime="{{ include.project.year }}">{{ include.project.year }}</time></li>
+    {% for tag in include.project.tags %}
+    <li>{{ tag }}</li>
+    {% endfor %}
+</ul>

@@ -1,9 +1,11 @@
 - title: Tremble
   image: {
     id: alarm,
-    width: 621,
-    height: 806
+    width: 600,
+    height: 779
   }
+  year: 2027
+  tags: ['Point & Click, Horror', 'Java Swing']
   description:
     You called into the depths of the night. And the night called back.
     Coming soon on Steam. Playable on all operating systems.
@@ -13,9 +15,11 @@
 - title: You Belong Here
   image: {
     id: gramophone,
-    width: 1051,
-    height: 1752
+    width: 600,
+    height: 1000
   }
+  year: 2026
+  tags: ['Puzzle, Horror, 3D', 'Unreal Engine']
   description:
     Family man Philip Oakes wakes with a piercing headache, unable to remember his past.
     Dazed, he explores an old home, receiving guidance from a caller on the phone.
@@ -29,9 +33,11 @@
 - title: The New Apartment
   image: {
     id: lamp,
-    width: 905,
-    height: 1429
+    width: 600,
+    height: 947
   }
+  year: 2025
+  tags: ['Story, Horror, 3D', 'Unreal Engine']
   description:
     Waking from the sofa, a man groggily prepares for work in the morning.
     Yet, he swears there is something "off" about the place, reporting the occasional footstep or whisper.
