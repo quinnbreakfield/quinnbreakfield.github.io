@@ -48,7 +48,7 @@ main {
 
 section {
     width: 100%;
-    row-gap: var(--section-gap); /* Gap between articles */
+    row-gap: calc(var(--section-gap) * 0.6); /* Gap between articles */
 }
 
 article, header {
@@ -130,7 +130,7 @@ nav {
 nav ul {
     display: flex;
     align-items: center;
-    column-gap: clamp(1.6rem, 1rem + 2vw, 3rem); /* Gap between navigation items */
+    column-gap: clamp(1.2rem, 0.4rem + 3vw, 3rem); /* Gap between navigation items */
 }
 
 nav a {
@@ -241,11 +241,11 @@ nav a:focus-visible::after {
 }
 
 h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
-h2, p, .tags { font-size: clamp(0.80rem, 0.70rem + 2vw, 1.30rem); }
+h2, p, .tags { font-size: clamp(0.80rem, 0.50rem + 2vw, 1.30rem); }
 .info-sm { font-size: clamp(0.60rem, 0.30rem + 2vw, 1.10rem); }
 h3 { font-size: clamp(2.20rem, 1.20rem + 5vw, 5.20rem); }
 .title-sm { font-size: clamp(1.00rem, 0.70rem + 5vw, 3.60rem); }
-.btn, nav a { font-size: clamp(0.80rem, 0.50rem + 2vw, 1.10rem); }
+.btn, nav a { font-size: clamp(0.80rem, 0.40rem + 2vw, 1.10rem); }
 
 /* ===================================
         ACCESSIBILITY
@@ -293,7 +293,7 @@ h3 { font-size: clamp(2.20rem, 1.20rem + 5vw, 5.20rem); }
     .wide-only { display: none; }
 
     article, header { grid-auto-flow: row; }
-    article:has(> img) { row-gap: calc(var(--regular-gap) * 3); /* Gap between image and other items */ }
+    article:has(> img) { row-gap: calc(var(--regular-gap) * 2.50); /* Gap between image and other items */ }
     article > img {
         width: min(60%, 20rem);
         justify-self: center;
@@ -304,11 +304,6 @@ h3 { font-size: clamp(2.20rem, 1.20rem + 5vw, 5.20rem); }
         -webkit-hyphens: auto;
         hyphens: auto;
         hyphenate-limit-chars: 3 2 2;
-    }
-
-    nav ul {
-        justify-content: space-between;
-        column-gap: 0; /* Gap between navigation items */
     }
 }
 
