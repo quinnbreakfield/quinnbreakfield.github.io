@@ -130,7 +130,7 @@ nav {
 nav ul {
     display: flex;
     align-items: center;
-    column-gap: clamp(.8rem, -.6rem + 7vw, 3rem); /* Gap between navigation items */
+    column-gap: clamp(.7rem, .1rem + 4vw, 2.4rem); /* Gap between navigation items */
 }
 
 nav a {
@@ -249,7 +249,7 @@ h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
 h2, p, .tags { font-size: clamp(1.10rem, .50rem + 1.5vw, 1.30rem); }
 h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
 .title-sm { font-size: clamp(1.00rem, .80rem + 5vw, 3.60rem); }
-.btn, nav a { font-size: clamp(1.00rem, .40rem + 1.5vw, 1.10rem); }
+.btn, nav a { font-size: clamp(1.00rem, .40rem + 1.5vw, 1.15rem); }
 .info-sm { font-size: clamp(.75rem, .30rem + 1.5vw, 1.10rem); }
 
 /* ===================================
@@ -302,6 +302,8 @@ h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
         width: min(60%, 20rem);
         justify-self: center;
     }
+
+    .btn { padding: .85rem 1.5rem; }
 
     p {
         -webkit-hyphens: auto;
