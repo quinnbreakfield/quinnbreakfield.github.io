@@ -233,7 +233,8 @@ a { text-decoration: none; color: var(--deep); }
 
 nav a { color: var(--grey); transition: color var(--anim-time) ease-out; }
 nav a[aria-current] { color: var(--deep); }
-nav a:focus-visible { color: var(--accent); outline: none; }
+nav a:not([aria-current]):focus-visible { color: var(--accent); }
+nav a:focus-visible { outline: none; }
 nav a:focus-visible::after {
     content: '';
     position: absolute;
