@@ -6,7 +6,7 @@
 =================================== */
 
 :root {
-    --accent: #52654d;
+    --accent: #576A52;
     --accent-dark: color-mix(in srgb, var(--accent), black 20%);
     --deep: #292929;
     --grey: #686F78;
@@ -232,12 +232,13 @@ a { text-decoration: none; color: var(--deep); }
 .text-icon a:focus-visible { color: var(--accent); outline: none; text-decoration-color: var(--accent); }
 
 nav a { color: var(--grey); transition: color var(--anim-time) ease-out; }
-nav a:focus-visible { color: var(--deep); outline: none; }
+nav a[aria-current] { color: var(--deep); }
+nav a:focus-visible { color: var(--accent); outline: none; }
 nav a:focus-visible::after {
     content: '';
     position: absolute;
     inset: 0 calc(var(--main-padding) * -.5);
-    outline: 1px solid var(--deep);
+    outline: 1px solid var(--accent);
 }
 
 h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
@@ -277,7 +278,7 @@ h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
 @media (hover: hover) {
     .text-icon a:hover { color: var(--accent); }
     .btn[href]:hover { background: var(--accent-dark); }
-    nav a:hover { color: var(--deep); }
+    nav a:not([aria-current]):hover { color: var(--accent); }
 }
 
 /* Square layout */
@@ -298,7 +299,6 @@ h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
         justify-self: center;
     }
 
-    h1 { font-weight: 400; }
     p {
         -webkit-hyphens: auto;
         hyphens: auto;

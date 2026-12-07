@@ -27,11 +27,12 @@
         <link rel="icon" type="image/x-icon" href="{{ '/resources/favicon.ico' | relative_url }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@400;500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@400&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
 
         <link rel="stylesheet" href="{{ '/styles/main.css' | relative_url }}">
+        <script src="{{ '/scripts/main.js' | relative_url }}" defer></script>
         {% if jekyll.environment == "development" %}
-            <script src="{{ '/scripts/main.js' | relative_url }}" defer></script>
+            <script src="{{ '/scripts/debug.js' | relative_url }}" defer></script>
         {% endif %}
     </head>
     <body>
