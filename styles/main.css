@@ -6,7 +6,7 @@
 =================================== */
 
 :root {
-    --accent: #5C7557;
+    --accent: #52654d;
     --accent-dark: color-mix(in srgb, var(--accent), black 20%);
     --deep: #292929;
     --grey: #686F78;
@@ -207,8 +207,7 @@ svg {
 h1, h2, h3 { font-family: "Taviraj", serif; }
 p, nav a, .btn, .tags { font-family: "Work Sans", sans-serif; }
 
-h1, .btn { font-weight: 500; }
-h2, h3, p, nav a { font-weight: 400; }
+h1, h2, h3, p, nav a, .btn { font-weight: 400; }
 
 /* ===================================
         TEXT
