@@ -241,11 +241,10 @@ nav a:focus-visible::after {
 }
 
 h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
-h2, p, .tags { font-size: clamp(0.80rem, 0.50rem + 2vw, 1.30rem); }
-.info-sm { font-size: clamp(0.60rem, 0.30rem + 2vw, 1.10rem); }
-h3 { font-size: clamp(2.20rem, 1.20rem + 5vw, 5.20rem); }
-.title-sm { font-size: clamp(1.00rem, 0.70rem + 5vw, 3.60rem); }
-.btn, nav a { font-size: clamp(0.80rem, 0.40rem + 2vw, 1.10rem); }
+h2, p, .tags { font-size: clamp(1.10rem, 0.50rem + 1.5vw, 1.30rem); }
+h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
+.title-sm { font-size: clamp(1.00rem, 0.80rem + 5vw, 3.60rem); }
+.btn, nav a, .info-sm { font-size: clamp(1.00rem, 0.40rem + 1.5vw, 1.10rem); }
 
 /* ===================================
         ACCESSIBILITY
@@ -281,15 +280,14 @@ h3 { font-size: clamp(2.20rem, 1.20rem + 5vw, 5.20rem); }
 }
 
 /* Square layout */
-@media (56rem < width <= 70rem) {
+@media (58rem < width <= 70rem) {
     .grid-12-07, .grid-02-05 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     h1 { font-size: clamp(4.00rem, 1.5rem + 5vw, 5.80rem); }
-    h3 { font-size: clamp(3.00rem, 0.4rem + 6vw, 4.20rem); }
-    .title-sm { font-size: clamp(2.20rem, 0.3rem + 6vw, 3.60rem); }
+    h3, .title-sm { font-size: clamp(2.80rem, 0.4rem + 4vw, 4.00rem); }
 }
 
 /* Compact layout */
-@media (width <= 56rem) {
+@media (width <= 58rem) {
     .wide-only { display: none; }
 
     article, header { grid-auto-flow: row; }
