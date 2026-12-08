@@ -100,42 +100,39 @@ article > div, header > div, .flex-entry {
         NAVIGATION, FOOTER
 =================================== */
 
-footer {
+nav, footer {
     display: flex;
     justify-content: center;
     align-items: center;
 
     padding: max(.7rem, var(--regular-gap) / 2) var(--main-padding); /* Same side padding as main */
-    margin-top: var(--regular-gap);
-
-    border-top: 1px solid var(--silver);
+    background: var(--light);
 }
 
 nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     position: sticky;
     top: 0;
     z-index: 1;
 
-    padding: max(.7rem, var(--regular-gap) / 2) var(--main-padding); /* Same side padding as main */
     margin-bottom: var(--regular-gap);
-
-    background: var(--light);
     border-bottom: 1px solid var(--silver);
 }
 
-nav ul {
-    display: flex;
-    align-items: center;
-    column-gap: clamp(.7rem, .1rem + 4vw, 2.4rem); /* Gap between navigation items */
+footer {
+    margin-top: var(--regular-gap);
+    border-top: 1px solid var(--silver);
 }
 
-nav a {
-    position: relative;
+nav ul, footer ul, footer > div {
     display: flex;
+    align-items: center;
+    column-gap: clamp(.7rem, .1rem + 4vw, 2.4rem); /* Gap between bar items */
+}
+
+footer > div {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0;
 }
 
 nav ul, footer > div {
@@ -143,6 +140,12 @@ nav ul, footer > div {
     max-width: var(--article-width);
     padding: 0 var(--main-padding);
 }
+
+nav a, footer a { position: relative; display: flex; }
+footer a, footer p { padding-block: .4rem; hyphens: manual; }
+footer a { column-gap: .4rem; /* Gap between text and icon */ }
+
+.scroll-progress { display: none; }
 
 /* ===================================
         BUTTONS
@@ -208,9 +211,9 @@ svg {
 =================================== */
 
 h1, h2, h3 { font-family: "Taviraj", serif; }
-p, nav a, .btn, .tags { font-family: "IBM Plex Sans", sans-serif; }
+p, nav a, footer a, .btn, .tags { font-family: "IBM Plex Sans", sans-serif; }
 
-h1, h2, h3, p, nav a, .btn { font-weight: 400; }
+h1, h2, h3, p, nav a, footer a, .btn { font-weight: 400; }
 
 /* ===================================
         TEXT
@@ -234,23 +237,26 @@ a { text-decoration: none; color: var(--deep); }
 }
 .text-icon a:focus-visible { color: var(--accent); outline: none; text-decoration-color: var(--accent); }
 
-nav a { color: var(--grey); transition: color var(--anim-time) ease-out; }
+nav a, footer a, footer p { color: var(--grey); }
+nav a, footer a { transition: color var(--anim-time) ease-out; }
 nav a[aria-current] { color: var(--deep); }
-nav a:not([aria-current]):focus-visible { color: var(--accent); }
-nav a:focus-visible { outline: none; }
-nav a:focus-visible::after {
+nav a:not([aria-current]):focus-visible, footer a:focus-visible { color: var(--accent); }
+
+nav a:focus-visible, footer a:focus-visible { outline: none; }
+nav a:focus-visible::after, footer a:focus-visible::after {
     content: '';
     position: absolute;
     inset: 0 calc(var(--main-padding) * -.5);
     outline: 1px solid var(--accent);
 }
+nav a[aria-current]:focus-visible::after { outline-color: var(--deep); }
 
 h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
-h2, p, .tags { font-size: clamp(1.10rem, .50rem + 1.5vw, 1.30rem); }
+h2, p, .tags { font-size: clamp(1.10rem, .5rem + 1.5vw, 1.30rem); }
 h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
 .title-sm { font-size: clamp(1.00rem, .80rem + 5vw, 3.60rem); }
 .btn, nav a { font-size: clamp(1.00rem, .40rem + 1.5vw, 1.15rem); }
-.info-sm { font-size: clamp(.75rem, .30rem + 1.5vw, 1.10rem); }
+footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 
 /* ===================================
         ACCESSIBILITY
@@ -283,6 +289,7 @@ h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
     .text-icon a:hover { color: var(--accent); }
     .btn[href]:hover { background: var(--accent-dark); color: var(--light); border-color: var(--accent-dark); }
     nav a:not([aria-current]):hover { color: var(--accent); }
+    footer a:hover { color: var(--accent); }
 }
 
 /* Square layout */
@@ -311,8 +318,34 @@ h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
         hyphenate-limit-chars: 3 2 2;
     }
 
-    nav { margin-bottom: calc(var(--regular-gap) * 2); }
     footer { margin-top: calc(var(--regular-gap) * 2); }
+    nav { margin-bottom: calc(var(--regular-gap) * 2); }
+
+    .scroll-progress {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 2px;
+
+        z-index: 2;
+        background: linear-gradient(to right, var(--accent) var(--scroll-pct), transparent 0);
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .scroll-progress { animation: scroll linear forwards; animation-timeline: scroll(); }
+    }
+}
+
+@property --scroll-pct { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@keyframes scroll { to { --scroll-pct: 100%; } }
+
+/* Mobile layout */
+@media (width <= 28rem) {
+    nav ul, footer ul { justify-content: space-between; column-gap: 0; }
+    footer ul { flex-basis: 100%; }
 }
 
 {% if jekyll.environment == "development" %}
@@ -328,6 +361,6 @@ h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
 .debug :is(article *, header *) { outline: 1px dotted orange; }
 .debug :is(article > div, header > div, .flex-entry, .flex-row, img, .hr) { outline: 1px solid grey; }
 .debug span:has(svg) { outline: 1px solid pink; }
-.debug nav ul { outline: 1px solid magenta; }
-.debug nav ul * { outline: 1px solid darkmagenta; }
+.debug :is(ul, footer > div) { outline: 1px solid magenta; }
+.debug ul * { outline: 1px solid darkmagenta; }
 {% endif %}
