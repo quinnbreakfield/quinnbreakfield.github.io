@@ -8,6 +8,6 @@ const observer = new IntersectionObserver((entries) => {
         document.querySelector('nav a[aria-current]')?.removeAttribute('aria-current');
         link.setAttribute('aria-current', 'location');
     });
-}, { rootMargin: '-50% 0px -50% 0px' });
+}, { rootMargin: '-55% 0px -45% 0px' });
 
 sections.forEach((section) => observer.observe(section));
