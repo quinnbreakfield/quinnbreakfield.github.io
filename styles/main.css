@@ -230,7 +230,7 @@ svg {
         TYPE
 =================================== */
 
-h1, h2, h3 { font-family: "Roboto Serif", serif; }
+h1, h2, h3 { font-family: "Libre Caslon Text", serif; }
 p, nav a, footer a, .btn, .tags { font-family: "IBM Plex Sans", sans-serif; }
 
 h1, h2, h3, p, nav a, footer a, .btn { font-weight: 400; }
@@ -273,11 +273,11 @@ nav a:focus-visible::after, footer a:focus-visible::after {
 nav a[aria-current]:focus-visible::after { outline-color: var(--deep); }
 
 h1 { font-size: clamp(2.60rem, 2.10rem + 5vw, 7.20rem); }
-h2, p, .tags { font-size: clamp(1.10rem, .5rem + 1.5vw, 1.30rem); }
-h3 { font-size: clamp(2.20rem, 1.40rem + 4vw, 5.10rem); }
-.title-sm { font-size: clamp(1.00rem, .80rem + 4vw, 3.40rem); }
+h2, p, .tags { font-size: clamp(1.10rem, .50rem + 1.5vw, 1.30rem); }
+h3 { font-size: clamp(2.20rem, 1.50rem + 3.6vw, 5.10rem); }
+.title-sm { font-size: clamp(1.00rem, 0.90rem + 3.6vw, 3.40rem); }
 .btn, nav a { font-size: clamp(1.00rem, .40rem + 1.5vw, 1.15rem); }
-footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
+footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.00rem); }
 
 /* ===================================
         ACCESSIBILITY
