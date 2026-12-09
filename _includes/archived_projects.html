@@ -4,8 +4,8 @@
 <article class="grid-start">
 
     <div class="flex-entry">
-        <h3 class="title-sm text-icon"><a href="{{ project.url }}" target="_blank">
-            {{ project.title | slice: 0, first_words_size }}<span class="no-wrap">{{ last_word }}<svg aria-hidden="true"><use href="{{ '/resources/icon-external.svg#i-open' | relative_url }}"></use></svg></span>
+        <h3 class="title-sm text-icon"><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+            {{ project.title | slice: 0, first_words_size }}<span class="no-wrap">{{ last_word }}<svg aria-hidden="true"><use href="#i-external"></use></svg></span>
             <span class="sr-only">(opens in new tab)</span>
         </a></h3>
         {% include tags.html project=project %}
