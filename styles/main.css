@@ -185,16 +185,16 @@ footer a { column-gap: .4rem; /* Gap between text and icon */ }
 
 .btn:not([href]) { border-color: var(--grey); background: none; color: var(--grey); }
 
-.btn[href]:first-child { background: var(--accent); color: var(--light); }
-.btn[href]:not(:first-child) { background: none; color: var(--accent); }
+.btn[href]:first-of-type { background: var(--accent); color: var(--light); }
+.btn[href]:not(:first-of-type) { background: none; color: var(--accent); }
 
-.btn[href]:focus-visible { outline-offset: 2px; }
-.btn[href]:first-child:focus-visible { 
+.btn[href]:focus-visible { outline-offset: 1px; }
+.btn[href]:first-of-type:focus-visible { 
     background: var(--accent-dark);
     border-color: var(--accent-dark);
     outline: 2px solid var(--accent);
 }
-.btn[href]:not(:first-child):focus-visible {
+.btn[href]:not(:first-of-type):focus-visible {
     background: var(--light-tint);
     border-color: var(--accent-dark);
     color: var(--accent-dark);
@@ -309,8 +309,8 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 @media (hover: hover) {
     .text-icon a:hover { color: var(--accent); }
 
-    .btn[href]:first-child:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-    .btn[href]:not(:first-child):hover { background: var(--light-tint); border-color: var(--accent-dark); color: var(--accent-dark); }
+    .btn[href]:first-of-type:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn[href]:not(:first-of-type):hover { background: var(--light-tint); border-color: var(--accent-dark); color: var(--accent-dark); }
 
     nav a:not([aria-current]):hover { color: var(--accent); }
     footer a:hover { color: var(--accent); }
@@ -329,8 +329,10 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 
     main { padding-block: calc(var(--regular-gap) * 2); }
 
+    .grid-02-05, .grid-08-05 { grid-auto-columns: minmax(0, 1fr); }
+
     article, header { grid-auto-flow: row; }
-    article:has(> img) { row-gap: calc(var(--regular-gap) * 2.5); /* Gap between image and other items */ }
+    article:has(> img:not(.wide-only)) { row-gap: calc(var(--regular-gap) * 2.5); /* Gap between image and other items */ }
     article > img {
         width: min(60%, 20rem);
         justify-self: center;

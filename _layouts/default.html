@@ -38,13 +38,17 @@
     </head>
     <body>
 
+        {% include icons.svg %}
+
+        <a class="sr-only" href="#content">Skip to main content</a>
+
         <div class="scroll-progress" aria-hidden="true"></div>
 
         <!-- Navigation bar -->
         {% include navigation.html %}
 
-        <!-- Content -->
-        <main>{{ content }}</main>
+        <!-- Main content -->
+        <main id="content">{{ content }}</main>
 
         <!-- Footer -->
         {% include footer.html %}

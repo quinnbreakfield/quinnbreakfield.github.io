@@ -16,15 +16,15 @@
         <div class="redirects">
             {% for redirect in project.redirects %}
             {% if redirect.url %}
-            <a class="btn" href="{{ redirect.url }}" target="_blank">
+            <a class="btn" href="{{ redirect.url }}" target="_blank" rel="noopener noreferrer">
                 {{ redirect.text }}
-                <svg aria-hidden="true"><use href="{{ '/resources/icon-open.svg#i-open' | relative_url }}"></use></svg>
+                <svg aria-hidden="true"><use href="#i-open"></use></svg>
                 <span class="sr-only">(opens in new tab)</span>
             </a>
             {% else %}
             <span class="btn">
                 {{ redirect.text }}
-                <svg aria-hidden="true"><use href="{{ '/resources/icon-wait.svg#i-hourglass' | relative_url }}"></use></svg>
+                <svg aria-hidden="true"><use href="#i-clock"></use></svg>
             </span>
             {% endif %}
             {% endfor %}
