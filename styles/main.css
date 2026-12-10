@@ -240,8 +240,8 @@ h1, h2, h3, p, nav a, footer a, .btn { font-weight: 400; }
 =================================== */
 
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.1; text-wrap: balance; text-wrap: pretty; } /* Pretty where supported */
-.btn { line-height: 1.2; }
+h1, h2, h3 { text-wrap: balance; text-wrap: pretty; } /* Pretty where supported */
+h1, h2, h3, .btn { line-height: 1.2; }
 p, nav a, .tags { line-height: 1.8; }
 
 h2, .hint, .tags { color: var(--grey); }
