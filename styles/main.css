@@ -8,7 +8,7 @@
 :root {
     --accent: #576A52;
     --accent-dark: color-mix(in srgb, var(--accent), black 20%);
-    --light-tint: color-mix(in srgb, var(--light), white 80%);
+    --light-tint: color-mix(in srgb, var(--light), white 60%);
 
     --deep: #292929;
     --grey: #686F78;
@@ -185,16 +185,16 @@ footer a { column-gap: .4rem; /* Gap between text and icon */ }
 
 .btn:not([href]) { border-color: var(--grey); background: none; color: var(--grey); }
 
-.btn[href]:first-of-type { background: var(--accent); color: var(--light); }
-.btn[href]:not(:first-of-type) { background: none; color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--light); }
+.btn[href]:not(.btn-primary) { background: none; color: var(--accent); }
 
 .btn[href]:focus-visible { outline-offset: 1px; }
-.btn[href]:first-of-type:focus-visible { 
+.btn-primary:focus-visible {
     background: var(--accent-dark);
     border-color: var(--accent-dark);
     outline: 2px solid var(--accent);
 }
-.btn[href]:not(:first-of-type):focus-visible {
+.btn[href]:not(.btn-primary):focus-visible {
     background: var(--light-tint);
     border-color: var(--accent-dark);
     color: var(--accent-dark);
@@ -222,8 +222,8 @@ svg {
 .text-icon svg {
     --dimensions: .8lh;
     display: inline-block;
-    vertical-align: bottom;
     margin-left: .25lh;
+    vertical-align: bottom;
 }
 
 /* ===================================
@@ -240,10 +240,9 @@ h1, h2, h3, p, nav a, footer a, .btn { font-weight: 400; }
 =================================== */
 
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.05; text-wrap: balance; text-wrap: pretty; } /* Pretty where supported */
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; text-wrap: pretty; } /* Pretty where supported */
 .btn { line-height: 1.2; }
-.tags { line-height: 1.6; }
-p, nav a { line-height: 1.8; }
+p, nav a, .tags { line-height: 1.8; }
 
 h2, .hint, .tags { color: var(--grey); }
 .tags time { color: var(--accent); }
@@ -295,6 +294,22 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
     white-space: nowrap;
 }
 
+.sr-only:focus-visible {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 3;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: .5rem 1rem;
+    clip-path: none;
+    background: var(--light);
+    color: var(--deep);
+    font-family: "IBM Plex Sans", sans-serif;
+    outline: 2px solid var(--accent);
+}
+
 /* ===================================
         MEDIA QUERIES
 =================================== */
@@ -309,8 +324,8 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 @media (hover: hover) {
     .text-icon a:hover { color: var(--accent); }
 
-    .btn[href]:first-of-type:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-    .btn[href]:not(:first-of-type):hover { background: var(--light-tint); border-color: var(--accent-dark); color: var(--accent-dark); }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn[href]:not(.btn-primary):hover { background: var(--light-tint); border-color: var(--accent-dark); color: var(--accent-dark); }
 
     nav a:not([aria-current]):hover { color: var(--accent); }
     footer a:hover { color: var(--accent); }
