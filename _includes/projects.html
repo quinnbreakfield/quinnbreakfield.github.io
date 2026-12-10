@@ -14,13 +14,15 @@
         </p>
         {% if project.redirects %}
         <div class="redirects">
+            {% assign primary_done = false %}
             {% for redirect in project.redirects %}
             {% if redirect.url %}
-            <a class="btn" href="{{ redirect.url }}" target="_blank" rel="noopener noreferrer">
+            <a class="btn{% unless primary_done %} btn-primary{% endunless %}" href="{{ redirect.url }}" target="_blank" rel="noopener noreferrer">
                 {{ redirect.text }}
                 <svg aria-hidden="true"><use href="#i-open"></use></svg>
                 <span class="sr-only">(opens in new tab)</span>
             </a>
+            {% assign primary_done = true %}
             {% else %}
             <span class="btn">
                 {{ redirect.text }}
