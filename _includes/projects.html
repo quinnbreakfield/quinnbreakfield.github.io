@@ -1,4 +1,4 @@
-{% for project in site.data.projects %}
+{% for project in site.data.main_projects %}
 <article class="grid-02-05">
 
     {% assign url = project.image.id | prepend: '/resources/graphic-' | append: '.webp' | relative_url %}
