@@ -18,7 +18,7 @@
     --shadow: 0 0 1rem rgb(from var(--grey) r g b / .5);
     --anim-time: 100ms;
 
-    --section-gap: clamp(6rem, -6rem + 14vw, 10rem);
+    --section-gap: clamp(6rem, 2rem + 6vw, 8rem);
     --article-width: 84rem;
     --main-padding: clamp(1rem, 2.5vw, 2rem);
     --regular-gap: clamp(1rem, .4rem + 4vw, 2rem);
@@ -54,6 +54,7 @@ main {
     padding-block: var(--regular-gap);
     padding-inline: var(--main-padding);
     row-gap: var(--section-gap); /* Gap between sections */
+    justify-content: center;
 }
 
 section {
@@ -273,8 +274,8 @@ nav a[aria-current]:focus-visible::after { outline-color: var(--deep); }
 
 h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
 h2, p, .tags { font-size: clamp(1.10rem, .5rem + 1.5vw, 1.30rem); }
-h3 { font-size: clamp(2.20rem, 1.30rem + 5vw, 5.20rem); }
-.title-sm { font-size: clamp(1.00rem, .80rem + 5vw, 3.60rem); }
+h3 { font-size: clamp(2.20rem, 1.70rem + 3.5vw, 5.20rem); }
+.title-sm { font-size: clamp(1.40rem, 1.00rem + 3.5vw, 3.60rem); }
 .btn, nav a { font-size: clamp(1.00rem, .40rem + 1.5vw, 1.15rem); }
 footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 
@@ -334,15 +335,15 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 /* Square layout */
 @media (58rem < width <= 70rem) {
     .grid-08-05, .grid-02-05 { grid-auto-columns: minmax(0, 1fr); }
-    h1 { font-size: clamp(4.00rem, 1.5rem + 5vw, 5.80rem); }
-    h3, .title-sm { font-size: clamp(2.80rem, .4rem + 4vw, 4.00rem); }
+    h1 { font-size: min(1.5rem + 5vw, 4.90rem); }
+    h3, .title-sm { font-size: min(.5rem + 4vw, 3.20rem); }
 }
 
 /* Compact layout */
 @media (width <= 58rem) {
     .wide-only { display: none; }
 
-    main { padding-block: calc(var(--regular-gap) * 2); }
+    main { padding-block: calc(var(--regular-gap) * 2); justify-content: flex-start; }
 
     .grid-02-05, .grid-08-05 { grid-auto-columns: minmax(0, 1fr); }
 
