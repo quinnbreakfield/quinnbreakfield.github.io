@@ -116,7 +116,7 @@ nav, footer {
     justify-content: center;
     align-items: center;
 
-    padding-block: max(.7rem, var(--regular-gap) / 2);
+    padding-block: clamp(.7rem, -.3rem + 2vw, 1rem);
     padding-inline: var(--main-padding); /* Same side padding as main */
     background: var(--light);
 }
