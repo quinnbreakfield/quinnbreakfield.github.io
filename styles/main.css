@@ -1,6 +1,3 @@
----
----
-
 /* ===================================
         CORE ELEMENTS
 =================================== */
@@ -391,20 +388,3 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
     nav ul, footer ul { justify-content: space-between; column-gap: 0; }
     footer ul { flex-basis: 100%; }
 }
-
-{% if jekyll.environment == "development" %}
-/* ===================================
-        DEBUG
-=================================== */
-
-.debug body { outline: 1px solid pink; }
-.debug main { outline: 1px dotted green; }
-.debug section { outline: 1px solid green; }
-.debug :is(nav, footer) { outline: 1px solid purple; }
-.debug :is(article, header) { outline: 1px solid blue; }
-.debug :is(article *, header *) { outline: 1px dotted orange; }
-.debug :is(article > div, header > div, .flex-entry, .flex-row, img, .hr) { outline: 1px solid grey; }
-.debug span:has(svg) { outline: 1px solid pink; }
-.debug :is(ul, footer > div) { outline: 1px solid magenta; }
-.debug ul * { outline: 1px solid darkmagenta; }
-{% endif %}

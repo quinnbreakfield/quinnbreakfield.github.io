@@ -1,13 +1,12 @@
-# Builds the site with the Jekyll version pinned in Gemfile.lock and deploys it to GitHub Pages.
-# Requires Settings → Pages → Source to be set to "GitHub Actions".
-name: Deploy Jekyll site to Pages
+# Builds the site with Eleventy and deploys it to GitHub Pages.
+name: Deploy site to Pages
 
 on:
   # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Allows running the workflow manually from the Actions tab
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -17,7 +16,7 @@ permissions:
   id-token: write
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# However, should NOT cancel in-progress runs as production deployments may complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -29,18 +28,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          # Ruby version is read from .ruby-version; Bundler version from Gemfile.lock
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v6
-      - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
+      - name: Build with Eleventy
+        run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
 
