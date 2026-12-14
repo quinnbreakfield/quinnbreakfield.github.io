@@ -1,9 +1,8 @@
 - title: Tremble
-  image: {
-    id: alarm,
-    width: 600,
+  image:
+    id: alarm
+    width: 600
     height: 779
-  }
   year: 2027
   tags: ['Point & Click, Horror', 'Java Swing']
   description:
@@ -13,11 +12,10 @@
     - text: Coming Soon
 
 - title: You Belong Here
-  image: {
-    id: gramophone,
-    width: 600,
+  image:
+    id: gramophone
+    width: 600
     height: 1000
-  }
   year: 2026
   tags: ['Puzzle, Horror, 3D', 'Unreal Engine']
   description:
@@ -31,11 +29,10 @@
       url: https://www.youtube.com/watch?v=yjwflHs6Nbw
 
 - title: The New Apartment
-  image: {
-    id: lamp,
-    width: 600,
+  image:
+    id: lamp
+    width: 600
     height: 947
-  }
   year: 2025
   tags: ['Story, Horror, 3D', 'Unreal Engine']
   description:

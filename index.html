@@ -24,7 +24,7 @@ description: Video game architect. Software developer. Graphic designer. Cyberse
 
         </div>
 
-        <img class="wide-only" src="{{ '/resources/graphic-lily.webp' | relative_url }}" width="700" height="1088" fetchpriority="high" alt="">
+        <img class="wide-only" src="/resources/graphic-lily.webp" width="700" height="1088" fetchpriority="high" alt="">
 
     </header>
 
@@ -36,7 +36,7 @@ description: Video game architect. Software developer. Graphic designer. Cyberse
     <h2 class="hr" id="l-projects">Recent Work</h2>
 
     <!-- Projects -->
-    {% include projects.html %}
+    {% include "projects.html" %}
 
 </section>
 
@@ -46,7 +46,7 @@ description: Video game architect. Software developer. Graphic designer. Cyberse
     <h2 class="hr" id="l-archived-projects">Project Archive</h2>
 
     <!-- Projects -->
-    {% include archived_projects.html %}
+    {% include "archived_projects.html" %}
 
 </section>
 
@@ -57,7 +57,7 @@ description: Video game architect. Software developer. Graphic designer. Cyberse
 
     <article class="grid-02-05">
 
-        <img class="wide-only" src="{{ '/resources/graphic-eucalyptus.webp' | relative_url }}" width="700" height="1203" loading="lazy" alt="">
+        <img class="wide-only" src="/resources/graphic-eucalyptus.webp" width="700" height="1203" loading="lazy" alt="">
 
         <div>
 
@@ -66,11 +66,11 @@ description: Video game architect. Software developer. Graphic designer. Cyberse
                 Send me a message with any questions, comments, concerns, or requests. I'll get back to you as soon as I can.
             </p>
             <div class="redirects">
-                <a class="btn btn-primary" href="mailto:quinn@twisted.games">
+                <a class="btn btn-primary" href="mailto:{{ site.email }}">
                     Email Me
                     <svg aria-hidden="true"><use href="#i-open"></use></svg>
                 </a>
-                <a class="btn" href="{{ '/resources/resume_current.pdf' | relative_url }}" download>
+                <a class="btn" href="/resources/resume_current.pdf" download>
                     Download Resume
                     <svg aria-hidden="true"><use href="#i-open"></use></svg>
                 </a>
