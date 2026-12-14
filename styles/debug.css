@@ -8,5 +8,5 @@
 .debug :is(article *, header *) { outline: 1px dotted orange; }
 .debug :is(article > div, header > div, .flex-entry, .flex-row, img, .hr) { outline: 1px solid grey; }
 .debug span:has(svg) { outline: 1px solid pink; }
-.debug :is(ul, footer > div) { outline: 1px solid magenta; }
+.debug :is(ul, footer > div, footer p) { outline: 1px solid magenta; }
 .debug ul * { outline: 1px solid darkmagenta; }

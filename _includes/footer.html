@@ -1,27 +1,15 @@
 <footer>
     <div>
         <ul role="list">
+            {% for social in socials %}
             <li>
-                <a href="https://github.com/qbreakfield" target="_blank" rel="noopener noreferrer">
-                    GitHub
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">
+                    {{ social.name }}
                     <svg aria-hidden="true"><use href="#i-open"></use></svg>
                     <span class="sr-only">(opens in new tab)</span>
                 </a>
             </li>
-            <li>
-                <a href="https://www.youtube.com/@TwistedFlowerGames" target="_blank" rel="noopener noreferrer">
-                    YouTube
-                    <svg aria-hidden="true"><use href="#i-open"></use></svg>
-                    <span class="sr-only">(opens in new tab)</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://discord.com/users/1276739013906141267" target="_blank" rel="noopener noreferrer">
-                    Discord
-                    <svg aria-hidden="true"><use href="#i-open"></use></svg>
-                    <span class="sr-only">(opens in new tab)</span>
-                </a>
-            </li>
+            {% endfor %}
             <li>
                 <a href="mailto:{{ site.email }}">
                     Email

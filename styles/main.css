@@ -1,4 +1,33 @@
 /* ===================================
+        FONTS
+=================================== */
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-display: swap;
+    src: url("../resources/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-display: swap;
+    src: url("../resources/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Taviraj";
+    font-display: swap;
+    src: url("../resources/fonts/taviraj-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Taviraj";
+    font-display: swap;
+    src: url("../resources/fonts/taviraj-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ===================================
         CORE ELEMENTS
 =================================== */
 
@@ -18,7 +47,7 @@
     --section-gap: 6rem;
     --article-width: 84rem;
     --main-padding: clamp(1rem, 2.5vw, 2rem);
-    --regular-gap: clamp(1rem, .4rem + 4vw, 2rem);
+    --regular-gap: clamp(1rem, -.8rem + 3vw, 2rem);
 }
 
 *, *::before, *::after { box-sizing: inherit; }
@@ -34,8 +63,8 @@ body {
 
     margin: 0;
     background: var(--light);
-    overflow-x: clip;
     color: var(--deep);
+    overflow-x: clip;
 
     min-height: 100vh;
     min-height: 100svh;
@@ -45,17 +74,21 @@ body {
         STRUCTURES
 =================================== */
 
-main, section { display: flex; flex-direction: column; align-items: center; }
+main, section { display: flex; flex-direction: column; }
 
 main {
     padding-block: var(--regular-gap);
     padding-inline: var(--main-padding);
     row-gap: var(--section-gap); /* Gap between sections */
+    align-items: center;
     justify-content: center;
 }
 
+section, nav ul, footer > div { container-type: inline-size; }
+
 section {
     width: 100%;
+    max-width: var(--article-width);
     row-gap: calc(var(--section-gap) * .6); /* Gap between articles */
 }
 
@@ -65,8 +98,6 @@ article, header {
     grid-auto-columns: minmax(0, 1fr);
     align-items: end;
 
-    width: 100%;
-    max-width: var(--article-width);
     padding: var(--main-padding);
     row-gap: var(--regular-gap); /* Vertical gap between items */
     column-gap: calc(var(--regular-gap) * 4); /* Horizontal gap between items */
@@ -94,8 +125,6 @@ article > div, header > div, .flex-entry {
 .hr {
     display: flex;
     align-items: center;
-    width: 100%;
-    max-width: var(--article-width);
     min-height: 3rem;
     column-gap: 1rem;
 }
@@ -109,10 +138,6 @@ article > div, header > div, .flex-entry {
 =================================== */
 
 nav, footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     padding-block: clamp(.7rem, -.3rem + 2vw, 1rem);
     padding-inline: var(--main-padding); /* Same side padding as main */
     background: var(--light);
@@ -137,17 +162,17 @@ nav ul, footer ul, footer > div {
 footer > div {
     flex-wrap: wrap;
     justify-content: space-between;
-    row-gap: 0;
 }
 
 nav ul, footer > div {
     width: 100%;
     max-width: var(--article-width);
+    margin-inline: auto;
     padding-inline: var(--main-padding);
 }
 
 nav a, footer a { position: relative; display: flex; }
-footer a, footer p { padding-block: .4rem; hyphens: manual; }
+footer a, footer p { padding-block: .4rem; }
 footer a { column-gap: .4rem; /* Gap between text and icon */ }
 
 .scroll-progress { display: none; }
@@ -166,38 +191,26 @@ footer a { column-gap: .4rem; /* Gap between text and icon */ }
 
 .btn {
     display: flex;
-    justify-content: center;
     align-items: center;
     column-gap: .4rem; /* Gap between text and icon */
 
-    padding-block: .9rem;
-    padding-inline: 1.6rem;
+    padding: .9rem 1.6rem;
     border-radius: 2rem;
+    color: var(--accent);
     border: 1px solid var(--accent);
-
-    transition:
-        background var(--anim-time) ease-out,
-        color var(--anim-time) ease-out,
-        border-color var(--anim-time) ease-out;
 }
 
-.btn:not([href]) { border-color: var(--grey); background: none; color: var(--grey); }
-
+.btn:not([href]) { border-color: var(--grey); color: var(--grey); }
 .btn-primary { background: var(--accent); color: var(--light); }
-.btn[href]:not(.btn-primary) { background: none; color: var(--accent); }
 
-.btn[href]:focus-visible { outline-offset: 1px; }
-.btn-primary:focus-visible {
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-    outline: 2px solid var(--accent);
-}
-.btn[href]:not(.btn-primary):focus-visible {
+.btn:focus-visible {
     background: var(--light-tint);
     border-color: var(--accent-dark);
     color: var(--accent-dark);
-    outline: 2px solid var(--accent-dark);
+    outline: 1px solid var(--accent-dark);
+    outline-offset: 2px;
 }
+.btn-primary:focus-visible { background: var(--accent-dark); color: var(--light); }
 
 /* ===================================
         IMAGES, ICONS
@@ -225,37 +238,38 @@ svg {
 }
 
 /* ===================================
-        TYPE
+        TYPE, TEXT
 =================================== */
 
-h1, h2, h3 { font-family: "Taviraj", serif; }
-p, nav a, footer a, .btn, .tags { font-family: "IBM Plex Sans", sans-serif; }
+body { font-family: "IBM Plex Sans", sans-serif; }
 
-h1, h2, h3, p, nav a, footer a, .btn { font-weight: 400; }
+h1, h2, h3 {
+    font-family: "Taviraj", serif;
+    font-weight: 400;
 
-/* ===================================
-        TEXT
-=================================== */
+    margin: 0;
+    text-wrap: balance;
+    text-wrap: pretty;
+}
+p { margin: 0; text-wrap: pretty; }
 
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { text-wrap: balance; text-wrap: pretty; } /* Pretty where supported */
-h1, h2, h3, .btn { line-height: 1.2; }
+h1, h2, h3, .btn { line-height: 1.1; }
 p, nav a, .tags { line-height: 1.8; }
 
-h2, .hint, .tags { color: var(--grey); }
+h2, .hint, .tags, nav a, footer a, footer p { color: var(--grey); }
 .tags time { color: var(--accent); }
-p { text-wrap: pretty; }
+
 .no-wrap { white-space: nowrap; }
 
-a { text-decoration: none; color: var(--deep); }
-.text-icon a {
-    transition: color var(--anim-time) ease-out, text-decoration-color var(--anim-time) ease-out;
-    text-decoration: underline wavy 1px transparent;
+a {
+    text-decoration: none;
+    color: var(--deep);
+    transition: var(--anim-time) ease-out;
+    transition-property: color, background-color, border-color, text-decoration-color;
 }
+.text-icon a { text-decoration: underline wavy 1px transparent; }
 .text-icon a:focus-visible { color: var(--accent); outline: none; text-decoration-color: var(--accent); }
 
-nav a, footer a, footer p { color: var(--grey); }
-nav a, footer a { transition: color var(--anim-time) ease-out; }
 nav a[aria-current] { color: var(--deep); }
 nav a:not([aria-current]):focus-visible, footer a:focus-visible { color: var(--accent); }
 
@@ -265,16 +279,15 @@ nav a:focus-visible::after, footer a:focus-visible::after {
     position: absolute;
     inset-block: 0;
     inset-inline: calc(var(--main-padding) * -.5);
-    outline: 1px solid var(--accent);
+    outline: 1px solid currentColor;
 }
-nav a[aria-current]:focus-visible::after { outline-color: var(--deep); }
 
-h1 { font-size: clamp(2.60rem, 2.20rem + 5vw, 7.20rem); }
-h2, p, .tags { font-size: clamp(1.10rem, .5rem + 1.5vw, 1.30rem); }
-h3 { font-size: clamp(2.20rem, 1.70rem + 3vw, 5.00rem); }
-.title-sm { font-size: clamp(1.40rem, 1.00rem + 3vw, 3.60rem); }
-.btn, nav a { font-size: clamp(1.00rem, .40rem + 1.5vw, 1.15rem); }
-footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
+h1 { font-size: max(3.20rem, 9.20cqi); }
+h2, p, .tags { font-size: clamp(1.10rem, 2.4cqi, 1.40rem); }
+h3 { font-size: max(2.40rem, 5.80cqi); }
+.title-sm { font-size: max(1.90rem, 4.20cqi); }
+.btn, nav a { font-size: max(1rem, 1.40cqi); }
+footer a, footer p { font-size: max(.8rem, 1.4cqi); }
 
 /* ===================================
         ACCESSIBILITY
@@ -303,9 +316,7 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
     padding: .5rem 1rem;
     clip-path: none;
     background: var(--light);
-    color: var(--deep);
-    font-family: "IBM Plex Sans", sans-serif;
-    outline: 2px solid var(--accent);
+    outline: 1px solid currentColor;
 }
 
 /* ===================================
@@ -320,23 +331,15 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 
 /* Hover-supported devices */
 @media (hover: hover) {
-    .text-icon a:hover { color: var(--accent); }
+    .text-icon a:hover, nav a:not([aria-current]):hover, footer a:hover { color: var(--accent); }
 
-    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-    .btn[href]:not(.btn-primary):hover { background: var(--light-tint); border-color: var(--accent-dark); color: var(--accent-dark); }
-
-    nav a:not([aria-current]):hover { color: var(--accent); }
-    footer a:hover { color: var(--accent); }
+    .btn:where([href]):hover { background: var(--light-tint); border-color: var(--accent-dark); color: var(--accent-dark); }
+    .btn-primary:hover { background: var(--accent-dark); color: var(--light); }
 }
 
 /* Square layout */
-@media (54rem < width <= 76rem) {
+@media (54rem < width <= 72rem) {
     .grid-08-05, .grid-02-05 { grid-auto-columns: minmax(0, 1fr); }
-    h1 { font-size: min(1.5rem + 5vw, 4.90rem); }
-    h3, .title-sm { font-size: min(.5rem + 4vw, 3.20rem); }
-    h2, p, .tags { font-size: min(.4rem + 1.3vw, 1.30rem); }
-    footer a, footer p { font-size: min(.2rem + 1.3vw, 1.20rem); }
-    :root { --regular-gap: clamp(1rem, -.7rem + 3vw, 2rem); }
 }
 
 /* Compact layout */
@@ -345,43 +348,38 @@ footer a, footer p { font-size: clamp(.75rem, .3rem + 2vw, 1.10rem); }
 
     main { padding-block: calc(var(--regular-gap) * 2); justify-content: flex-start; }
 
-    .grid-02-05, .grid-08-05 { grid-auto-columns: minmax(0, 1fr); }
-
     article, header { grid-auto-flow: row; }
-    article:has(> img:not(.wide-only)) { row-gap: calc(var(--regular-gap) * 2.5); /* Gap between image and other items */ }
+    article:has(> img:not(.wide-only)) { row-gap: calc(var(--regular-gap) * 3); /* Gap between image and other items */ }
     article > img {
         width: min(60%, 20rem);
         justify-self: center;
     }
 
-    .btn { padding-block: .85rem; padding-inline: 1.5rem; }
+    .btn { padding: .85rem 1.5rem; }
 
-    p {
+    main p {
         -webkit-hyphens: auto;
         hyphens: auto;
         hyphenate-limit-chars: 3 2 2;
     }
 
-    .scroll-progress {
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-
-        width: 100%;
-        height: 2px;
-
-        z-index: 2;
-        background: linear-gradient(to right, var(--accent) clamp(0%, var(--scroll-pct), 100%), transparent 0);
-    }
-
     @supports (animation-timeline: scroll()) {
-        .scroll-progress { animation: scroll linear forwards; animation-timeline: scroll(); }
+        .scroll-progress {
+            display: block;
+            position: fixed;
+            inset: 0 0 auto;
+            height: 2px;
+            z-index: 2;
+            background: var(--accent);
+            scale: 0 1;
+            transform-origin: left;
+            animation: scroll linear forwards;
+            animation-timeline: scroll();
+        }
     }
 }
 
-@property --scroll-pct { syntax: "<length-percentage>"; inherits: false; initial-value: -2.50%; }
-@keyframes scroll { to { --scroll-pct: 102.50%; } }
+@keyframes scroll { 0%, 2.5% { scale: 0 1; } 97.5%, 100% { scale: 1; } }
 
 /* Mobile layout */
 @media (width <= 28rem) {
