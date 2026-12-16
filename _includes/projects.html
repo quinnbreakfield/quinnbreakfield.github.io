@@ -1,5 +1,5 @@
 {% for project in main_projects %}
-<article class="grid-02-05">
+<article class="card-r_heavy">
 
     {% assign url = project.image.id | prepend: '/resources/graphic-' | append: '.webp' %}
     <img src="{{ url }}" width="{{ project.image.width }}" height="{{ project.image.height }}" loading="lazy" alt="">
