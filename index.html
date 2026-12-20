@@ -1,80 +1,146 @@
----
-layout: default
-title: Portfolio
-description: Video game architect. Software developer. Graphic designer. Cybersecurity enthusiast.
----
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Quinn Breakfield · Portfolio</title>
+        <link rel="stylesheet" href="styles/main.css">
+        <script src="scripts/debug.js" defer></script>
+    </head>
+    <body>
 
-<!-- Hero -->
-<section id="bm-hero" aria-labelledby="l-hero">
+        <svg class="sr-only" aria-hidden="true">
+            <symbol id="i-open" viewBox="0 0 24 24">
+                <path d="M5.55,19.5L4.5,18.45L15.95,7H9V5.5h9.5V15H17V8.05L5.55,19.5Z"/>
+            </symbol>
+        </svg>
 
-    <header class="card-l_heavy">
+        <a class="sr-only" href="#content">Skip to main content</a>
 
-        <div>
+        <main id="content">
 
-            <h1 id="l-hero">Quinn Breakfield</h1>
-            <p>
-                I architect games and websites. Often, I work with engines like Unreal, Unity, and Godot; use IDEs such as VSCode and IntelliJ; and harness tools like Blender.
-            </p>
-            <div class="redirects">
-                <a class="btn btn-primary" href="#bm-projects">
-                    My Projects
-                    <svg aria-hidden="true"><use href="#i-down"></use></svg>
-                </a>
-            </div>
+            <!-- Hero -->
+            <header class="layout-two-col">
 
-        </div>
+                <div class="flex-between-col">
+                    <p>Quinn Breakfield</p>
+                    <h1>Architecting games with unrivaled atmosphere.</h1>
+                </div>
 
-        <img class="wide-only" src="/resources/graphic-lily.webp" width="700" height="1088" fetchpriority="high" alt="">
+                <div class="fx-parallax">
+                    <img class="parallax-item" src="resources/images/thumbnail-hero.webp" width="1400" height="1400" alt="">
+                </div>
 
-    </header>
+            </header>
 
-</section>
+            <section id="projects" aria-labelledby="projects-heading">
 
-<!-- Recent work -->
-<h2 class="hr" id="bm-projects">Recent Work</h2>
-<section aria-labelledby="bm-projects">
+                <div class="layout-two-col">
+                    <h2 id="projects-heading">PROJECTS <span aria-hidden="true">//</span></h2>
+                </div>
 
-    <!-- Projects -->
-    {% include "projects.html" %}
+                <div class="layout-grid">
 
-</section>
+                    <article class="grid-item" tabindex="0">
+                        <div class="item-preview"><img src="resources/images/thumbnail-tb.webp" alt="" loading="lazy"></div>
+                        <h3>Tremble</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2027</li>
+                            <li>Point &amp; Click, Horror</li>
+                            <li>Raylib</li>
+                        </ul>
+                        <img class="item-graphic" src="resources/images/graphic-alarm.webp" width="600" height="779" alt="" loading="lazy">
+                    </article>
 
-<!-- Project archive -->
-<h2 class="hr" id="bm-archive">Project Archive</h2>
-<section aria-labelledby="bm-archive">
+                    <article class="grid-item">
+                        <div class="item-preview"><img src="resources/images/thumbnail-ybh.webp" alt="" loading="lazy"></div>
+                        <h3>You Belong Here</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2026</li>
+                            <li>Puzzle, Horror</li>
+                            <li>Unreal Engine</li>
+                        </ul>
+                        <a class="btn-circular" href="https://store.steampowered.com/app/4217680/You_Belong_Here/" target="_blank" rel="noopener noreferrer" aria-label="Play You Belong Here on Steam (opens in new tab)">
+                            <svg aria-hidden="true"><use href="#i-open"></use></svg>
+                        </a>
+                        <img class="item-graphic" src="resources/images/graphic-gramophone.webp" width="600" height="1000" alt="" loading="lazy">
+                    </article>
 
-    <!-- Projects -->
-    {% include "archived_projects.html" %}
+                    <article class="grid-item">
+                        <div class="item-preview"><img src="resources/images/thumbnail-tna.webp" alt="" loading="lazy"></div>
+                        <h3>The New Apartment</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2025</li>
+                            <li>Story, Horror</li>
+                            <li>Unreal Engine</li>
+                        </ul>
+                        <a class="btn-circular" href="https://store.steampowered.com/app/3404410/The_New_Apartment/" target="_blank" rel="noopener noreferrer" aria-label="Play The New Apartment on Steam (opens in new tab)">
+                            <svg aria-hidden="true"><use href="#i-open"></use></svg>
+                        </a>
+                        <img class="item-graphic" src="resources/images/graphic-lamp.webp" width="600" height="947" alt="" loading="lazy">
+                    </article>
 
-</section>
+                    <article class="grid-item">
+                        <div class="item-preview"><img src="resources/images/thumbnail-ousb.webp" alt="" loading="lazy"></div>
+                        <h3>Obscure USB</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2026</li>
+                            <li>BadUSB Payload</li>
+                            <li>Python</li>
+                        </ul>
+                        <a class="btn-circular" href="https://github.com/antiweevil/obscure-usb/" target="_blank" rel="noopener noreferrer" aria-label="View Obscure USB on GitHub (opens in new tab)">
+                            <svg aria-hidden="true"><use href="#i-open"></use></svg>
+                        </a>
+                        <img class="item-graphic" src="resources/images/graphic-usb.webp" width="597" height="1198" alt="" loading="lazy">
+                    </article>
 
-<!-- Contact information -->
-<h2 class="hr" id="bm-contact">Contact Me</h2>
-<section aria-labelledby="bm-contact">
+                    <article class="grid-item">
+                        <div class="item-preview"><img src="resources/images/thumbnail-bcr.webp" alt="" loading="lazy"></div>
+                        <h3>Found Footage</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2022</li>
+                            <li>Animation, 3D</li>
+                            <li>Blender</li>
+                        </ul>
+                        <a class="btn-circular" href="https://youtube.com/playlist?list=PLVokARXe-gge82phiN4VDclw__-Lo7gPH" target="_blank" rel="noopener noreferrer" aria-label="Watch Found Footage on YouTube (opens in new tab)">
+                            <svg aria-hidden="true"><use href="#i-open"></use></svg>
+                        </a>
+                        <img class="item-graphic" src="resources/images/graphic-vhs.webp" width="686" height="1233" alt="" loading="lazy">
+                    </article>
 
-    <article class="card-r_heavy">
+                    <article class="grid-item">
+                        <div class="item-preview"><img src="resources/images/thumbnail-dld.webp" alt="" loading="lazy"></div>
+                        <h3>Dream-like Dread</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2022</li>
+                            <li>Horror, Atmospheric</li>
+                            <li>Unity 3D</li>
+                        </ul>
+                        <a class="btn-circular" href="https://euclidean.itch.io/dream-like-dread/" target="_blank" rel="noopener noreferrer" aria-label="Play Dream-like Dread on itch.io (opens in new tab)">
+                            <svg aria-hidden="true"><use href="#i-open"></use></svg>
+                        </a>
+                        <img class="item-graphic" src="resources/images/graphic-stop.webp" width="800" height="1066" alt="" loading="lazy">
+                    </article>
 
-        <img class="wide-only" src="/resources/graphic-eucalyptus.webp" width="700" height="1203" loading="lazy" alt="">
+                    <article class="grid-item">
+                        <div class="item-preview"><img src="resources/images/thumbnail-tt.webp" alt="" loading="lazy"></div>
+                        <h3>Turkey Terminator</h3>
+                        <ul class="flex-tags" role="list">
+                            <li>2021</li>
+                            <li>Arcade, Runner</li>
+                            <li>Unity 2D</li>
+                        </ul>
+                        <a class="btn-circular" href="https://www.youtube.com/watch?v=uSe8hGnAJkE" target="_blank" rel="noopener noreferrer" aria-label="Watch Turkey Terminator on YouTube (opens in new tab)">
+                            <svg aria-hidden="true"><use href="#i-open"></use></svg>
+                        </a>
+                        <img class="item-graphic" src="resources/images/graphic-turkey.webp" width="1000" height="1410" alt="" loading="lazy">
+                    </article>
 
-        <div>
+                </div>
 
-            <h3>Any questions?</h3>
-            <p>
-                Send me a message with any questions, comments, concerns, or requests. I'm available any day of the week. I'll get back to you as soon as I can.
-            </p>
-            <div class="redirects">
-                <a class="btn btn-primary" href="mailto:{{ site.email }}">
-                    Email Me
-                    <svg aria-hidden="true"><use href="#i-open"></use></svg>
-                </a>
-                <a class="btn" href="/resources/resume_current.pdf" download>
-                    Download Resume
-                    <svg aria-hidden="true"><use href="#i-open"></use></svg>
-                </a>
-            </div>
 
-        </div>
+            </section>
 
-    </article>
-
-</section>
+        </main>
+    </body>
+</html>
