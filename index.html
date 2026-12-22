@@ -5,11 +5,13 @@
         <meta name='viewport' content='width=device-width, initial-scale=1'>
         <title>Quinn Breakfield · Portfolio</title>
         <link rel='stylesheet' href='styles/main.css'>
+        <link rel='preload' href='resources/fonts/inter-latin.woff2' as='font' type='font/woff2' crossorigin>
+        <script src='scripts/marquee.js' defer></script>
         <script src='scripts/debug.js' defer></script>
     </head>
     <body>
 
-        <svg class='sr-only' aria-hidden='true'>
+        <svg class='only-sr' aria-hidden='true'>
             <symbol id='i-open' viewBox='0 0 24 24'>
                 <path d='M5.55,19.5L4.5,18.45L15.95,7H9V5.5h9.5V15H17V8.05L5.55,19.5Z'/>
             </symbol>
@@ -19,9 +21,13 @@
             <symbol id='i-left' viewBox='0 0 24 24'>
                 <path d='M9.16,18.66l1.07-1.04l-4.88-4.88H21.5v-1.5H5.34L10.21,6.36l-1.04-1.04l-6.67,6.67l6.67,6.67Z'/>
             </symbol>
+            <symbol id='i-pause' viewBox='0 0 24 24'>
+                <path d='M14,18.5V5.5h3.75v13H14Zm-7.75,0V5.5H10v13H6.25Z'/>
+            </symbol>
+            <symbol id='i-play' viewBox='0 0 24 24'>
+                <path d='M8.5,18.1V5.9L18.08,12L8.5,18.1Z'/>
+            </symbol>
         </svg>
-
-        <a class='sr-only' href='#content'>Skip to main content</a>
 
         <main id='content'>
 
@@ -39,6 +45,7 @@
 
             </header>
 
+            <!-- Project cards -->
             <section id='projects' aria-labelledby='projects-heading'>
 
                 <div class='layout-two-col'>
@@ -146,12 +153,17 @@
 
             </section>
 
+            <!-- Review marquee -->
             <section id='reviews' aria-labelledby='reviews-heading'>
-                <div class='layout-two-col'>
+                <div class='layout-two-col grid-end'>
                     <h2 id='reviews-heading'>REVIEWS <span aria-hidden='true'>//</span></h2>
+                    <button class='btn-circular only-complete flex-end' id='marquee-toggle' aria-pressed="false" aria-label='Pause animation'>
+                        <svg aria-hidden='true' class='icon-pause'><use href='#i-pause'></use></svg>
+                        <svg aria-hidden='true' class='icon-play'><use href='#i-play'></use></svg>
+                    </button>
                 </div>
 
-                <div class='layout-marquee'>
+                <div class='layout-marquee' id='marquee'>
 
                     <div class='marquee-row'>
 
@@ -176,36 +188,9 @@
                             </figure>
                             <figure class='marquee-item'>
                                 <blockquote>
-                                    <p>Now this is a psychological horror game <span class='text-grey'>[&hellip;]</span> Very short but had me horrified the whole time..</p>
+                                    <p>That actually had me horrified <span class='text-grey'>[&hellip;]</span> That just goes to show you, you can make a game be absurdly scary without [even] having a monster running around.</p>
                                 </blockquote>
-                                <figcaption>&mdash; SAMKAITH</figcaption>
-                            </figure>
-                        </div>
-
-                        <div class='marquee-group' aria-hidden='true'>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>One of the best short horror games I've played in quite some time. Besides it looking great and realistic, it runs so smooth <span class='text-grey'>[&hellip;]</span> The sound effects from the end of the game did give me nightmares.. so thanks for that.</p>
-                                </blockquote>
-                                <figcaption>&mdash; TheLostP1ayer</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This developer dared to do what most indie horror devs are too afraid to do: rely on heavy atmosphere rather than terrible jump scares.</p>
-                                </blockquote>
-                                <figcaption>&mdash; THIEVIUS FOX</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>One of the few 'horror' games that actually made my skin crawl/<wbr>goosebumps. (Nice job on the atmosphere.)</p>
-                                </blockquote>
-                                <figcaption>&mdash; useofextremeforce</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Now this is a psychological horror game <span class='text-grey'>[&hellip;]</span> Very short but had me horrified the whole time..</p>
-                                </blockquote>
-                                <figcaption>&mdash; SAMKAITH</figcaption>
+                                <figcaption>&mdash; CaseOh</figcaption>
                             </figure>
                         </div>
 
@@ -246,39 +231,6 @@
                             </figure>
                         </div>
 
-                        <div class='marquee-group' aria-hidden='true'>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Really good atmospheric horror <span class='text-grey'>[&hellip;]</span> I can not wait to see what you make in the future.</p>
-                                </blockquote>
-                                <figcaption>&mdash; Lynxy</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>A short indie horror with good visuals and some decently creepy atmosphere.</p>
-                                </blockquote>
-                                <figcaption>&mdash; General_Red</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This game took my soul.</p>
-                                </blockquote>
-                                <figcaption>&mdash; RILLAGOODVIBES</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This is how you do a horror game with no unnecessary [jumpscares] and only with unsettling atmosphere.</p>
-                                </blockquote>
-                                <figcaption>&mdash; MythoBeanz94</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Graphics & sound design were great.</p>
-                                </blockquote>
-                                <figcaption>&mdash; adoubledg</figcaption>
-                            </figure>
-                        </div>
-
                     </div>
 
                     <div class='marquee-row'>
@@ -308,37 +260,25 @@
                                 </blockquote>
                                 <figcaption>&mdash; Johnny GhostWiz</figcaption>
                             </figure>
-                        </div>
-
-                        <div class='marquee-group' aria-hidden='true'>
                             <figure class='marquee-item'>
                                 <blockquote>
-                                    <p>This is EXACTLY the kind of horror game [I've] been looking to play!</p>
+                                    <p>Now this is a psychological horror game <span class='text-grey'>[&hellip;]</span> Very short but had me horrified the whole time..</p>
                                 </blockquote>
-                                <figcaption>&mdash; cosmeticsgal1</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>No cheap jumpscares, just an atmosphere that is creepy, [it] had me leaning back on my chair.</p>
-                                </blockquote>
-                                <figcaption>&mdash; Papa With Gaming</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Nice, short chill-thrill. Entirely atmospheric, I like it.</p>
-                                </blockquote>
-                                <figcaption>&mdash; r 0 b (⁠≧⁠▽⁠≦⁠)</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>A super trippy and immersive realistic horror game...</p>
-                                </blockquote>
-                                <figcaption>&mdash; Johnny GhostWiz</figcaption>
+                                <figcaption>&mdash; SAMKAITH</figcaption>
                             </figure>
                         </div>
 
                     </div>
 
+                </div>
+
+                <div class='layout-two-col only-incomplete'>
+                    <button class='btn-circular' id='marquee-previous' aria-label='Previous review'>
+                        <svg aria-hidden='true'><use href='#i-left'></use></svg>
+                    </button>
+                    <button class='btn-circular flex-end' id='marquee-next' aria-label='Next review'>
+                        <svg aria-hidden='true'><use href='#i-right'></use></svg>
+                    </button>
                 </div>
 
             </section>
