@@ -1,0 +1,20 @@
+{% for row in reviews %}
+<div class='marquee-row{% if row.reverse %} anim-reverse{% endif %}'>
+
+    {% comment %} Each group is duplicated so the loop is seamless; the copy is hidden from screen readers {% endcomment %}
+    {% for copy in (1..2) %}
+    <div class='marquee-group'{% if copy == 2 %} aria-hidden='true'{% endif %}>
+        {% for review in row.quotes %}
+        <figure class='marquee-item'>
+            <blockquote>
+                <p>{{ review.text | greyBrackets }}</p>
+            </blockquote>
+            <figcaption>&mdash; {{ review.author }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endfor %}

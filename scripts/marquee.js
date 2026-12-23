@@ -8,13 +8,6 @@ const next = document.getElementById('marquee-next');
 let targetIndex = null;
 let settleTimer;
 
-// Duplicate each group so the loop is seamless
-for (const group of marquee.querySelectorAll('.marquee-group')) {
-    const copy = group.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    group.after(copy);
-}
-
 // Toggle the marquee animation when the button is pressed
 toggle.addEventListener('click', () => {
     const paused = marquee.classList.toggle('anim-paused');

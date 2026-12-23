@@ -1,0 +1,95 @@
+# Projects without a link are focusable cards with no button
+
+- title: Tremble
+  year: 2027
+  tags: ['Point & Click, Horror', 'Raylib']
+  thumbnail: tb
+  graphic:
+    id: alarm
+    width: 600
+    height: 779
+
+- title: You Belong Here
+  year: 2026
+  tags: ['Puzzle, Horror', 'Unreal Engine']
+  thumbnail: ybh
+  graphic:
+    id: gramophone
+    width: 600
+    height: 1000
+  link:
+    action: Play
+    site: Steam
+    url: https://store.steampowered.com/app/4217680/You_Belong_Here/
+
+- title: The New Apartment
+  year: 2025
+  tags: ['Story, Horror', 'Unreal Engine']
+  thumbnail: tna
+  graphic:
+    id: lamp
+    width: 600
+    height: 947
+  link:
+    action: Play
+    site: Steam
+    url: https://store.steampowered.com/app/3404410/The_New_Apartment/
+
+- title: Obscure USB
+  year: 2026
+  tags: ['BadUSB Payload', 'Python']
+  thumbnail: ousb
+  graphic:
+    id: usb
+    width: 600
+    height: 1204
+  link:
+    action: View
+    site: GitHub
+    url: https://github.com/antiweevil/obscure-usb/
+
+- title: Found Footage
+  year: 2022
+  tags: ['Animation, 3D', 'Blender']
+  thumbnail: bcr
+  graphic:
+    id: vhs
+    width: 600
+    height: 1078
+  link:
+    action: Watch
+    site: YouTube
+    url: https://youtube.com/playlist?list=PLVokARXe-gge82phiN4VDclw__-Lo7gPH
+
+- title: Dream-like Dread
+  year: 2022
+  tags: ['Horror, Atmospheric', 'Unity 3D']
+  thumbnail: dld
+  graphic:
+    id: stop
+    width: 600
+    height: 800
+  link:
+    action: Play
+    site: itch.io
+    url: https://euclidean.itch.io/dream-like-dread/
+
+- title: Turkey Terminator
+  year: 2021
+  tags: ['Arcade, Runner', 'Unity 2D']
+  thumbnail: tt
+  graphic:
+    id: turkey
+    width: 600
+    height: 846
+  link:
+    action: Watch
+    site: YouTube
+    url: https://www.youtube.com/watch?v=uSe8hGnAJkE
+
+- title: More, coming soon...
+  thumbnail: cs
+  graphic:
+    id: question
+    width: 600
+    height: 562

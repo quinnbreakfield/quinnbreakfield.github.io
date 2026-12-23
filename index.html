@@ -1,310 +1,77 @@
-<!doctype html>
-<html lang='en'>
-    <head>
-        <meta charset='UTF-8'>
-        <meta name='viewport' content='width=device-width, initial-scale=1'>
-        <title>Quinn Breakfield · Portfolio</title>
-        <link rel='stylesheet' href='styles/main.css'>
-        <link rel='preload' href='resources/fonts/inter-latin.woff2' as='font' type='font/woff2' crossorigin>
-        <script src='scripts/marquee.js' defer></script>
-        <script src='scripts/reveal.js' defer></script>
-        <script src='scripts/scramble.js' defer></script>
-        <script src='scripts/debug.js' defer></script>
-    </head>
-    <body>
+---
+layout: default
+title: Portfolio
+description: Video game architect. Software developer. Graphic designer. Cybersecurity enthusiast.
+---
 
-        <svg class='only-sr' aria-hidden='true'>
-            <symbol id='i-open' viewBox='0 0 24 24'>
-                <path d='M5.55,19.5L4.5,18.45L15.95,7H9V5.5h9.5V15H17V8.05L5.55,19.5Z'/>
-            </symbol>
-            <symbol id='i-right' viewBox='0 0 24 24'>
-                <path d='M14.84,18.66l-1.07-1.04l4.88-4.88H2.5v-1.5H18.66L13.79,6.36l1.04-1.04l6.67,6.67l-6.67,6.67Z'/>
-            </symbol>
-            <symbol id='i-left' viewBox='0 0 24 24'>
-                <path d='M9.16,18.66l1.07-1.04l-4.88-4.88H21.5v-1.5H5.34L10.21,6.36l-1.04-1.04l-6.67,6.67l6.67,6.67Z'/>
-            </symbol>
-            <symbol id='i-pause' viewBox='0 0 24 24'>
-                <path d='M14,18.5V5.5h3.75v13H14Zm-7.75,0V5.5H10v13H6.25Z'/>
-            </symbol>
-            <symbol id='i-play' viewBox='0 0 24 24'>
-                <path d='M8.5,18.1V5.9L18.08,12L8.5,18.1Z'/>
-            </symbol>
-        </svg>
+<!-- Hero -->
+<header>
 
-        <main id='content'>
+    <div class='flex-between'>
+        <p>Quinn Breakfield</p>
+        <h1 class='fx-reveal'>Architecting worlds with unrivaled atmosphere.</h1>
+    </div>
 
-            <!-- Hero -->
-            <header>
+    <div class='fx-parallax'>
+        <img class='parallax-item' src='/resources/images/thumbnail-hero.webp' width='2560' height='1440' alt=''>
+    </div>
 
-                <div class='flex-between'>
-                    <p>Quinn Breakfield</p>
-                    <h1 class='fx-reveal'>Architecting worlds with unrivaled atmosphere.</h1>
-                </div>
+</header>
 
-                <div class='fx-parallax'>
-                    <img class='parallax-item' src='resources/images/thumbnail-hero.webp' width='2560' height='1440' alt=''>
-                </div>
+<!-- Project cards -->
+<section id='projects' aria-labelledby='projects-heading'>
 
-            </header>
+    <h2 id='projects-heading' class='fx-scramble'>PROJECTS <span aria-hidden='true'>//</span></h2>
 
-            <!-- Project cards -->
-            <section id='projects' aria-labelledby='projects-heading'>
+    <div class='layout-cards'>
 
-                <h2 id='projects-heading' class='fx-scramble'>PROJECTS <span aria-hidden='true'>//</span></h2>
+        {% include 'projects.html' %}
 
-                <div class='layout-cards'>
+    </div>
 
-                    <article class='card-item' tabindex='0'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-tb.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>Tremble</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2027</li>
-                            <li>Point &amp; Click, Horror</li>
-                            <li>Raylib</li>
-                        </ul>
-                        <img class='item-graphic' src='resources/images/graphic-alarm.webp' width='600' height='779' alt='' loading='lazy' draggable='false'>
-                    </article>
+</section>
 
-                    <article class='card-item'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-ybh.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>You Belong Here</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2026</li>
-                            <li>Puzzle, Horror</li>
-                            <li>Unreal Engine</li>
-                        </ul>
-                        <a class='btn-circular' href='https://store.steampowered.com/app/4217680/You_Belong_Here/' target='_blank' rel='noopener noreferrer' aria-label='Play You Belong Here on Steam (opens in new tab)'>
-                            <svg aria-hidden='true'><use href='#i-open'></use></svg>
-                        </a>
-                        <img class='item-graphic' src='resources/images/graphic-gramophone.webp' width='600' height='1000' alt='' loading='lazy' draggable='false'>
-                    </article>
+<!-- Review marquee -->
+<section id='reviews' aria-labelledby='reviews-heading'>
 
-                    <article class='card-item'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-tna.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>The New Apartment</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2025</li>
-                            <li>Story, Horror</li>
-                            <li>Unreal Engine</li>
-                        </ul>
-                        <a class='btn-circular' href='https://store.steampowered.com/app/3404410/The_New_Apartment/' target='_blank' rel='noopener noreferrer' aria-label='Play The New Apartment on Steam (opens in new tab)'>
-                            <svg aria-hidden='true'><use href='#i-open'></use></svg>
-                        </a>
-                        <img class='item-graphic' src='resources/images/graphic-lamp.webp' width='600' height='947' alt='' loading='lazy' draggable='false'>
-                    </article>
+    <div class='flex-row'>
+        <h2 id='reviews-heading' class='fx-scramble'>REVIEWS <span aria-hidden='true'>//</span></h2>
+        <button class='btn-circular only-complete' id='marquee-toggle' aria-pressed="false" aria-label='Pause animation'>
+            <svg aria-hidden='true' class='icon-pause'><use href='#i-pause'></use></svg>
+            <svg aria-hidden='true' class='icon-play'><use href='#i-play'></use></svg>
+        </button>
+    </div>
 
-                    <article class='card-item'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-ousb.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>Obscure USB</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2026</li>
-                            <li>BadUSB Payload</li>
-                            <li>Python</li>
-                        </ul>
-                        <a class='btn-circular' href='https://github.com/antiweevil/obscure-usb/' target='_blank' rel='noopener noreferrer' aria-label='View Obscure USB on GitHub (opens in new tab)'>
-                            <svg aria-hidden='true'><use href='#i-open'></use></svg>
-                        </a>
-                        <img class='item-graphic' src='resources/images/graphic-usb.webp' width='600' height='1204' alt='' loading='lazy' draggable='false'>
-                    </article>
+    <div class='layout-marquee' id='marquee'>
 
-                    <article class='card-item'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-bcr.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>Found Footage</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2022</li>
-                            <li>Animation, 3D</li>
-                            <li>Blender</li>
-                        </ul>
-                        <a class='btn-circular' href='https://youtube.com/playlist?list=PLVokARXe-gge82phiN4VDclw__-Lo7gPH' target='_blank' rel='noopener noreferrer' aria-label='Watch Found Footage on YouTube (opens in new tab)'>
-                            <svg aria-hidden='true'><use href='#i-open'></use></svg>
-                        </a>
-                        <img class='item-graphic' src='resources/images/graphic-vhs.webp' width='600' height='1078' alt='' loading='lazy' draggable='false'>
-                    </article>
+        {% include 'reviews.html' %}
 
-                    <article class='card-item'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-dld.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>Dream-like Dread</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2022</li>
-                            <li>Horror, Atmospheric</li>
-                            <li>Unity 3D</li>
-                        </ul>
-                        <a class='btn-circular' href='https://euclidean.itch.io/dream-like-dread/' target='_blank' rel='noopener noreferrer' aria-label='Play Dream-like Dread on itch.io (opens in new tab)'>
-                            <svg aria-hidden='true'><use href='#i-open'></use></svg>
-                        </a>
-                        <img class='item-graphic' src='resources/images/graphic-stop.webp' width='600' height='800' alt='' loading='lazy' draggable='false'>
-                    </article>
+    </div>
 
-                    <article class='card-item'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-tt.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>Turkey Terminator</h3>
-                        <ul class='flex-tags' role='list'>
-                            <li>2021</li>
-                            <li>Arcade, Runner</li>
-                            <li>Unity 2D</li>
-                        </ul>
-                        <a class='btn-circular' href='https://www.youtube.com/watch?v=uSe8hGnAJkE' target='_blank' rel='noopener noreferrer' aria-label='Watch Turkey Terminator on YouTube (opens in new tab)'>
-                            <svg aria-hidden='true'><use href='#i-open'></use></svg>
-                        </a>
-                        <img class='item-graphic' src='resources/images/graphic-turkey.webp' width='600' height='846' alt='' loading='lazy' draggable='false'>
-                    </article>
+    <div class='flex-row only-incomplete'>
+        <button class='btn-circular' id='marquee-previous' aria-label='Previous review'>
+            <svg aria-hidden='true'><use href='#i-left'></use></svg>
+        </button>
+        <button class='btn-circular' id='marquee-next' aria-label='Next review'>
+            <svg aria-hidden='true'><use href='#i-right'></use></svg>
+        </button>
+    </div>
 
-                    <article class='card-item' tabindex='0'>
-                        <div class='item-preview'><img src='resources/images/thumbnail-cs.webp' width='1080' height='1080' alt='' loading='lazy'></div>
-                        <h3>More, coming soon...</h3>
-                        <img class='item-graphic' src='resources/images/graphic-question.webp' width='600' height='562' alt='' loading='lazy' draggable='false'>
-                    </article>
+    <script src='/scripts/marquee.js' defer></script>
 
-                </div>
+</section>
 
-            </section>
+<section id='contact' aria-labelledby='contact-heading'>
 
-            <!-- Review marquee -->
-            <section id='reviews' aria-labelledby='reviews-heading'>
-                
-                <div class='flex-row'>
-                    <h2 id='reviews-heading' class='fx-scramble'>REVIEWS <span aria-hidden='true'>//</span></h2>
-                    <button class='btn-circular only-complete' id='marquee-toggle' aria-pressed="false" aria-label='Pause animation'>
-                        <svg aria-hidden='true' class='icon-pause'><use href='#i-pause'></use></svg>
-                        <svg aria-hidden='true' class='icon-play'><use href='#i-play'></use></svg>
-                    </button>
-                </div>
+    <h2 id='contact-heading' class='fx-scramble'>CONTACT <span aria-hidden='true'>//</span></h2>
+    <div class='flex-row'>
+        <h3>Quinn Breakfield</h3>
+        <ul>
+            <li><a href='https://github.com/qbreakfield' target='_blank' rel='noopener noreferrer'>GitHub</a></li>
+            <li><a href='https://www.youtube.com/@TwistedFlowerGames' target='_blank' rel='noopener noreferrer'>YouTube</a></li>
+            <li><a href='https://steamcommunity.com/id/twistedflowergames' target='_blank' rel='noopener noreferrer'>Steam</a></li>
+            <li><a href='mailto:quinn@twisted.games' rel='noopener noreferrer'>Email</a></li>
+        </ul>
+    </div>
 
-                <div class='layout-marquee' id='marquee'>
-
-                    <div class='marquee-row'>
-
-                        <div class='marquee-group'>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This developer dared to do what most indie horror devs are too afraid to do: rely on heavy atmosphere rather than terrible jump scares.</p>
-                                </blockquote>
-                                <figcaption>&mdash; THIEVIUS FOX</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>One of the few 'horror' games that actually made my skin crawl/<wbr>goosebumps. (Nice job on the atmosphere.)</p>
-                                </blockquote>
-                                <figcaption>&mdash; useofextremeforce</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>That actually had me horrified <span class='text-grey'>[&hellip;]</span> That just goes to show you, you can make a game be absurdly scary without <span class='text-grey'>[</span>even<span class='text-grey'>]</span> having a monster running around.</p>
-                                </blockquote>
-                                <figcaption>&mdash; CaseOh</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>One of the best short horror games I've played in quite some time. Besides it looking great and realistic, it runs so smooth <span class='text-grey'>[&hellip;]</span> The sound effects from the end of the game did give me nightmares.. so thanks for that.</p>
-                                </blockquote>
-                                <figcaption>&mdash; TheLostP1ayer</figcaption>
-                            </figure>
-                        </div>
-
-                    </div>
-
-                    <div class='marquee-row anim-reverse'>
-
-                        <div class='marquee-group'>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Really good atmospheric horror <span class='text-grey'>[&hellip;]</span> I can not wait to see what you make in the future.</p>
-                                </blockquote>
-                                <figcaption>&mdash; Lynxy</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>A short indie horror with good visuals and some decently creepy atmosphere.</p>
-                                </blockquote>
-                                <figcaption>&mdash; General_Red</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This game took my soul.</p>
-                                </blockquote>
-                                <figcaption>&mdash; RILLAGOODVIBES</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This is how you do a horror game with no unnecessary <span class='text-grey'>[</span>jumpscares<span class='text-grey'>]</span> and only with unsettling atmosphere.</p>
-                                </blockquote>
-                                <figcaption>&mdash; MythoBeanz94</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Graphics & sound design were great.</p>
-                                </blockquote>
-                                <figcaption>&mdash; adoubledg</figcaption>
-                            </figure>
-                        </div>
-
-                    </div>
-
-                    <div class='marquee-row'>
-
-                        <div class='marquee-group'>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>This is EXACTLY the kind of horror game <span class='text-grey'>[</span>I've<span class='text-grey'>]</span> been looking to play!</p>
-                                </blockquote>
-                                <figcaption>&mdash; cosmeticsgal1</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>No cheap jumpscares, just an atmosphere that is creepy, <span class='text-grey'>[</span>it<span class='text-grey'>]</span> had me leaning back on my chair.</p>
-                                </blockquote>
-                                <figcaption>&mdash; Papa With Gaming</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Nice, short chill-thrill. Entirely atmospheric, I like it.</p>
-                                </blockquote>
-                                <figcaption>&mdash; r 0 b (⁠≧⁠▽⁠≦⁠)</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>A super trippy and immersive realistic horror game...</p>
-                                </blockquote>
-                                <figcaption>&mdash; Johnny GhostWiz</figcaption>
-                            </figure>
-                            <figure class='marquee-item'>
-                                <blockquote>
-                                    <p>Now this is a psychological horror game <span class='text-grey'>[&hellip;]</span> Very short but had me horrified the whole time...</p>
-                                </blockquote>
-                                <figcaption>&mdash; SAMKAITH</figcaption>
-                            </figure>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class='flex-row only-incomplete'>
-                    <button class='btn-circular' id='marquee-previous' aria-label='Previous review'>
-                        <svg aria-hidden='true'><use href='#i-left'></use></svg>
-                    </button>
-                    <button class='btn-circular' id='marquee-next' aria-label='Next review'>
-                        <svg aria-hidden='true'><use href='#i-right'></use></svg>
-                    </button>
-                </div>
-
-            </section>
-
-            <section id='contact' aria-labelledby='contact-heading'>
-
-                <h2 id='contact-heading' class='fx-scramble'>CONTACT <span aria-hidden='true'>//</span></h2>
-                <div class='flex-row'>
-                    <h3>Quinn Breakfield</h3>
-                    <ul>
-                        <li><a href='https://github.com/qbreakfield' target='_blank' rel='noopener noreferrer'>GitHub</a></li>
-                        <li><a href='https://www.youtube.com/@TwistedFlowerGames' target='_blank' rel='noopener noreferrer'>YouTube</a></li>
-                        <li><a href='https://steamcommunity.com/id/twistedflowergames' target='_blank' rel='noopener noreferrer'>Steam</a></li>
-                        <li><a href='mailto:quinn@twisted.games' rel='noopener noreferrer'>Email</a></li>
-                    </ul>
-                </div>
-
-            </section>
-
-        </main>
-    </body>
-</html>
+</section>

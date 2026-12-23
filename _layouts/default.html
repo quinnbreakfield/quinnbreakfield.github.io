@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang='en'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1'>
+        <title>Quinn Breakfield · {{ title | escape }}</title>
+
+        {% if noindex %}
+            <meta name='robots' content='noindex'>
+        {% else %}
+            <link rel='canonical' href='{{ page.url | absoluteUrl: site.url }}'>
+        {% endif %}
+        <link rel='icon' type='image/x-icon' href='/resources/favicon.ico'>
+
+        <meta name='description' content='{{ description | escape }}'>
+        <meta property='og:description' content='{{ description | escape }}'>
+        <meta property='og:title' content='Quinn Breakfield · {{ title | escape }}'>
+        <meta property='og:url' content='{{ page.url | absoluteUrl: site.url }}'>
+        <meta property='og:image' content='{{ '/resources/thumbnail.png' | absoluteUrl: site.url }}'>
+        <meta property='og:image:alt' content='Quinn&#39;s Portfolio'>
+        <meta property='og:image:width' content='1200'>
+        <meta property='og:image:height' content='630'>
+        <meta property='og:type' content='website'>
+
+        <meta name='twitter:card' content='summary_large_image'>
+        <meta name='twitter:image' content='{{ '/resources/thumbnail.png' | absoluteUrl: site.url }}'>
+        <meta name='twitter:image:alt' content='Quinn&#39;s Portfolio'>
+
+        <link rel='stylesheet' href='/styles/main.css'>
+        <link rel='preload' href='/resources/fonts/inter-latin.woff2' as='font' type='font/woff2' crossorigin>
+
+        <script src='/scripts/reveal.js' defer></script>
+        <script src='/scripts/scramble.js' defer></script>
+        {% if eleventy.env.runMode != 'build' %}
+            <link rel='stylesheet' href='/styles/debug.css'>
+            <script src='/scripts/debug.js' defer></script>
+        {% endif %}
+    </head>
+    <body>
+
+        {% include 'icons.svg' %}
+
+        <!-- Content -->
+        <main id='content'>{{ content }}</main>
+
+    </body>
+</html>

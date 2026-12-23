@@ -1,0 +1,17 @@
+<svg class='only-sr' aria-hidden='true'>
+    <symbol id='i-open' viewBox='0 0 24 24'>
+        <path d='M5.55,19.5L4.5,18.45L15.95,7H9V5.5h9.5V15H17V8.05L5.55,19.5Z'/>
+    </symbol>
+    <symbol id='i-right' viewBox='0 0 24 24'>
+        <path d='M14.84,18.66l-1.07-1.04l4.88-4.88H2.5v-1.5H18.66L13.79,6.36l1.04-1.04l6.67,6.67l-6.67,6.67Z'/>
+    </symbol>
+    <symbol id='i-left' viewBox='0 0 24 24'>
+        <path d='M9.16,18.66l1.07-1.04l-4.88-4.88H21.5v-1.5H5.34L10.21,6.36l-1.04-1.04l-6.67,6.67l6.67,6.67Z'/>
+    </symbol>
+    <symbol id='i-pause' viewBox='0 0 24 24'>
+        <path d='M14,18.5V5.5h3.75v13H14Zm-7.75,0V5.5H10v13H6.25Z'/>
+    </symbol>
+    <symbol id='i-play' viewBox='0 0 24 24'>
+        <path d='M8.5,18.1V5.9L18.08,12L8.5,18.1Z'/>
+    </symbol>
+</svg>

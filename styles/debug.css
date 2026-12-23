@@ -1,0 +1,9 @@
+/* Debug outlines */
+
+.debug main { outline: 1px solid green; }
+.debug :is(header, section) { outline: 1px solid blue; }
+.debug :is(header, section) :is(div, span) { outline: 1px solid grey; }
+.debug :is(.layout-cards, .layout-marquee) { outline: 1px solid magenta; }
+.debug :is(.card-item, .marquee-group) { outline: 1px solid violet; }
+.debug :is(p, a, h1, h2, h3, ul) { outline: 1px solid red; }
+.debug :is(header, section) img { outline: 1px solid orange; }
