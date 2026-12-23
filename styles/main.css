@@ -159,7 +159,7 @@ section {
 .card-item:is(:hover, :focus-visible, :has(:focus-visible)) .item-graphic { transform: scale(0.85); opacity: 0; }
 .card-item:is(:hover, :focus-visible, :has(:focus-visible)) :is(h3, ul, .item-preview) { opacity: 1; }
 
-.card-item h3 { font-size: clamp(1.5rem, 10cqi, 3rem); }
+.card-item h3 { font-size: clamp(1.5rem, 10cqi, 3rem); line-height: 1.1; }
 .card-item ul { font-size: clamp(0.8rem, 5cqi, 1.4rem); }
 
 .item-preview {
@@ -183,7 +183,8 @@ section {
     background: linear-gradient(
         to top,
         black 0%,
-        transparent 60%,
+        transparent 50%,
+        transparent 80%,
         rgb(0 0 0 / .40) 100%
     );
 }
@@ -337,7 +338,7 @@ blockquote, figure {
 =================================== */
 
 header a { margin-inline: -0.3rem; color: inherit; }
-header:focus-visible { outline-color: var(--light); }
+header :focus-visible { outline-color: var(--light); }
 
 .fx-parallax {
     position: absolute;
@@ -368,6 +369,10 @@ header:focus-visible { outline-color: var(--light); }
 
 @keyframes fade {
     from { filter: brightness(0%); scale: 1.05; }
+}
+
+@keyframes show {
+    from { opacity: 0; }
 }
 
 @keyframes parallax {
@@ -404,7 +409,7 @@ ul a, header a {
 
 h1, h2, h3, p { margin: 0; }
 h1, h2 { line-height: 1.1; }
-p, h3 { line-height: 1.4; }
+p, h3 { line-height: 1.5; }
 h1, h3 { text-wrap: balance; }
 p, a, h2 { font-size: var(--base-font-size); text-wrap: pretty; }
 
@@ -413,7 +418,7 @@ h2 { font-weight: 400; font-family: 'Geist Mono', monospace; }
 h3 { font-weight: 450; font-size: clamp(2rem, 6vw, 6rem); }
 
 a { text-decoration: none; color: var(--deep); padding: .3rem; }
-ul { list-style: none; padding: 0; margin: 0; line-height: 2.5; }
+ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
 .text-grey { color: var(--grey); }
 
 ::selection { background: color-mix(in srgb, var(--grey), transparent 50%); }
@@ -459,10 +464,12 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.5; }
     .layout-marquee.anim-paused .marquee-row { animation-play-state: paused; }
     .anim-reverse { animation-direction: reverse; }
 
+    .fx-reveal { animation: show 100ms var(--ease) backwards; }
     .reveal-letter {
         animation: reveal 600ms var(--ease) backwards;
         animation-delay: calc(var(--i) * 20ms);
     }
+
 }
 
 /* Reduced motion */
