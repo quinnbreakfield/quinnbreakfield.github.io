@@ -7,6 +7,8 @@
         <link rel='stylesheet' href='styles/main.css'>
         <link rel='preload' href='resources/fonts/inter-latin.woff2' as='font' type='font/woff2' crossorigin>
         <script src='scripts/marquee.js' defer></script>
+        <script src='scripts/reveal.js' defer></script>
+        <script src='scripts/scramble.js' defer></script>
         <script src='scripts/debug.js' defer></script>
     </head>
     <body>
@@ -35,8 +37,8 @@
             <header>
 
                 <div class='flex-between'>
-                    <p>Quinn Breakfield<br>Game Developer</p>
-                    <h1>Architecting worlds with unrivaled atmosphere.</h1>
+                    <p>Quinn Breakfield</p>
+                    <h1 class='fx-reveal'>Architecting worlds with unrivaled atmosphere.</h1>
                 </div>
 
                 <div class='fx-parallax'>
@@ -48,7 +50,7 @@
             <!-- Project cards -->
             <section id='projects' aria-labelledby='projects-heading'>
 
-                <h2 id='projects-heading'>PROJECTS <span aria-hidden='true'>//</span></h2>
+                <h2 id='projects-heading' class='fx-scramble'>PROJECTS <span aria-hidden='true'>//</span></h2>
 
                 <div class='layout-cards'>
 
@@ -160,9 +162,9 @@
             <!-- Review marquee -->
             <section id='reviews' aria-labelledby='reviews-heading'>
                 
-                <div class='layout-two-col grid-end'>
-                    <h2 id='reviews-heading'>REVIEWS <span aria-hidden='true'>//</span></h2>
-                    <button class='btn-circular only-complete justify-end' id='marquee-toggle' aria-pressed="false" aria-label='Pause animation'>
+                <div class='flex-row'>
+                    <h2 id='reviews-heading' class='fx-scramble'>REVIEWS <span aria-hidden='true'>//</span></h2>
+                    <button class='btn-circular only-complete' id='marquee-toggle' aria-pressed="false" aria-label='Pause animation'>
                         <svg aria-hidden='true' class='icon-pause'><use href='#i-pause'></use></svg>
                         <svg aria-hidden='true' class='icon-play'><use href='#i-play'></use></svg>
                     </button>
@@ -277,11 +279,11 @@
 
                 </div>
 
-                <div class='layout-two-col only-incomplete'>
+                <div class='flex-row only-incomplete'>
                     <button class='btn-circular' id='marquee-previous' aria-label='Previous review'>
                         <svg aria-hidden='true'><use href='#i-left'></use></svg>
                     </button>
-                    <button class='btn-circular justify-end' id='marquee-next' aria-label='Next review'>
+                    <button class='btn-circular' id='marquee-next' aria-label='Next review'>
                         <svg aria-hidden='true'><use href='#i-right'></use></svg>
                     </button>
                 </div>
@@ -290,7 +292,7 @@
 
             <section id='contact' aria-labelledby='contact-heading'>
 
-                <h2 id='contact-heading'>CONTACT <span aria-hidden='true'>//</span></h2>
+                <h2 id='contact-heading' class='fx-scramble'>CONTACT <span aria-hidden='true'>//</span></h2>
                 <div class='flex-row'>
                     <h3>Quinn Breakfield</h3>
                     <ul>

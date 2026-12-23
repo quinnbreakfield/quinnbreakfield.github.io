@@ -7,7 +7,6 @@
     font-weight: 400 500;
     font-display: swap;
     src: url('../resources/fonts/GeistMono.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -15,7 +14,6 @@
     font-weight: 400;
     font-display: swap;
     src: url('../resources/fonts/GeistSerif.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -23,7 +21,6 @@
     font-weight: 400 500;
     font-display: swap;
     src: url('../resources/fonts/inter-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ===================================
@@ -49,6 +46,7 @@
 
 *, *::before, *::after { box-sizing: inherit; }
 html { box-sizing: border-box; }
+:focus-visible { outline: 2px solid black; outline-offset: 2px; }
 
 body {
     margin: 0;
@@ -90,16 +88,6 @@ section {
 /* ===================================
         SIMPLE LAYOUTS
 =================================== */
-
-.layout-two-col {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(0, 1fr);
-    gap: var(--regular-gap);
-}
-
-.justify-end { justify-self: end; }
 
 .flex-between {
     display: flex;
@@ -161,11 +149,6 @@ section {
     overflow: clip;
 }
 
-.card-item:focus-visible {
-    outline: 2px solid var(--deep);
-    outline-offset: 2px;
-}
-
 .card-item :is(h3, ul) {
     opacity: 0;
     z-index: 2;
@@ -173,8 +156,8 @@ section {
     transition: opacity var(--anim-time) var(--ease);
 }
 
-.card-item:is(:focus-visible, :has(:focus-visible)) .item-graphic { transform: scale(0.85); opacity: 0; }
-.card-item:is(:focus-visible, :has(:focus-visible)) :is(h3, ul, .item-preview) { opacity: 1; }
+.card-item:is(:hover, :focus-visible, :has(:focus-visible)) .item-graphic { transform: scale(0.85); opacity: 0; }
+.card-item:is(:hover, :focus-visible, :has(:focus-visible)) :is(h3, ul, .item-preview) { opacity: 1; }
 
 .card-item h3 { font-size: clamp(1.5rem, 10cqi, 3rem); }
 .card-item ul { font-size: clamp(0.8rem, 5cqi, 1.4rem); }
@@ -216,7 +199,7 @@ section {
 
     filter: drop-shadow(0 0 1rem color-mix(in srgb, var(--grey), transparent 50%));
     transition: var(--anim-time) var(--ease);
-    transition-property: transform, opacity, filter;
+    transition-property: transform, opacity;
 }
 
 .card-item .btn-circular {
@@ -231,8 +214,6 @@ section {
     color: var(--deep);
 }
 
-.card-item .btn-circular:focus-visible { outline-offset: -4px; }
-
 /* ===================================
         MARQUEE
 =================================== */
@@ -243,11 +224,6 @@ section {
     gap: var(--regular-gap);
     mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
     overflow: clip;
-}
-
-.layout-marquee:focus-visible {
-    outline: 2px solid var(--deep);
-    outline-offset: 2px;
 }
 
 .marquee-row,
@@ -306,7 +282,7 @@ section {
     bottom: var(--quote-inset);
     right: var(--quote-inset);
     text-align: right;
-    font-size: var(--base-font-size);
+    font-size: min(var(--base-font-size), 1.2rem);
     font-family: 'Geist Mono', monospace;
 }
 
@@ -347,10 +323,7 @@ blockquote, figure {
     cursor: default;
 }
 
-.btn-circular:focus-visible {
-    outline: 2px solid var(--deep);
-    outline-offset: 2px;
-}
+.btn-circular:focus-visible { outline-offset: -4px; }
 
 .btn-circular svg {
     display: block;
@@ -360,7 +333,7 @@ blockquote, figure {
 }
 
 /* ===================================
-        HERO, PARALLAX
+        HERO, EFFECTS
 =================================== */
 
 .fx-parallax {
@@ -389,23 +362,36 @@ blockquote, figure {
     object-position: 40%;
 }
 
+@keyframes fade {
+    from { filter: brightness(30%); scale: 1.05; }
+}
+
 @keyframes parallax {
     from { transform: translateY(-32%); }
     to { transform: translateY(32%); }
+}
+
+h2.fx-scramble { width: fit-content; }
+
+.reveal-word, .reveal-letter { display: inline-block; }
+.reveal-word { white-space: nowrap; }
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(.8rem); filter: blur(.5rem); }
 }
 
 /* ===================================
         FOOTER
 =================================== */
 
-section:last-child ul {
+#contact ul {
     display: flex;
-    column-gap: 1.2rem;
+    column-gap: 0.8rem;
+    margin-inline: -0.3rem;
 }
 
-ul a:focus-visible {
-    outline: 2px solid black;
-    outline-offset: 2px;
+ul a {
+    transition: color var(--ease) var(--anim-time);
 }
 
 /* ===================================
@@ -422,7 +408,7 @@ h1 { font-weight: 500; font-size: clamp(3rem, 6.50vw, 7rem); max-width: 24ch; }
 h2 { font-weight: 400; font-family: 'Geist Mono', monospace; }
 h3 { font-weight: 450; font-size: clamp(2rem, 6vw, 6rem); }
 
-a { text-decoration: none; color: var(--deep); padding-block: .4rem; }
+a { text-decoration: none; color: var(--deep); padding: .3rem; }
 ul { list-style: none; padding: 0; margin: 0; line-height: 2.5; }
 .text-grey { color: var(--grey); }
 
@@ -449,20 +435,30 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.5; }
 =================================== */
 
 /* Full motion */
-/* Enables parallax */
+/* Shows parallax, hero text reveal, and marquee scrolling */
 @media (prefers-reduced-motion: no-preference) {
     html, .layout-marquee { scroll-behavior: smooth; }
 
+    .parallax-item {
+        --fade: fade 2s cubic-bezier(0.5, 1, 0.89, 1) backwards;
+        animation: var(--fade);
+    }
+
     @supports (animation-timeline: view()) {
         .parallax-item {
-            animation: parallax linear both;
-            animation-timeline: view();
+            animation: parallax linear both, var(--fade);
+            animation-timeline: view(), auto;
         }
     }
 
     .marquee-row { animation: marquee-scroll 24s linear infinite; }
     .layout-marquee.anim-paused .marquee-row { animation-play-state: paused; }
     .anim-reverse { animation-direction: reverse; }
+
+    .reveal-letter {
+        animation: reveal 600ms var(--ease) backwards;
+        animation-delay: calc(var(--i) * 20ms);
+    }
 }
 
 /* Reduced motion */
@@ -474,13 +470,12 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.5; }
 /* Hover-supported devices */
 /* Defines transitions for elements on hover */
 @media (hover: hover) {
-    .card-item:hover .item-graphic { transform: scale(0.85); opacity: 0; filter: none; }
-    .card-item:hover :is(h3, ul, .item-preview) { opacity: 1; }
-
     .btn-circular:not([aria-disabled='true']):hover { background: var(--silver-tint); }
     .card-item .btn-circular:hover { background: var(--light-tint); }
 
     .marquee-row:hover { animation-play-state: paused; }
+
+    a:hover { color: var(--grey); }
 }
 
 /* Touch, non-hover devices */
