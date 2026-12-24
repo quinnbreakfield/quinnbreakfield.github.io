@@ -1,17 +1,19 @@
 {% for project in projects %}
 <article class='card-item'{% unless project.link %} tabindex='0'{% endunless %}>
 
-    <div class='item-preview'><img src='/resources/images/thumbnail-{{ project.thumbnail }}.webp' width='1080' height='1080' alt='' loading='lazy'></div>
+    <img class='item-preview' src='/resources/images/thumbnail-{{ project.thumbnail }}.webp' width='1080' height='1080' alt='' loading='lazy'>
 
-    <h3>{{ project.title | escape }}</h3>
-    {% if project.tags %}
-    <ul class='flex-tags' role='list'>
-        <li>{{ project.year }}</li>
-        {% for tag in project.tags %}
-        <li>{{ tag | escape }}</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
+    <div class='card-info'>
+        <h3>{{ project.title | escape }}</h3>
+        {% if project.tags %}
+        <ul class='flex-tags' role='list'>
+            <li>{{ project.year }}</li>
+            {% for tag in project.tags %}
+            <li>{{ tag | escape }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
 
     {% if project.link %}
     <a class='btn-circular' href='{{ project.link.url | escape }}' target='_blank' rel='noopener noreferrer' aria-label='{{ project.link.action }} {{ project.title | escape }} on {{ project.link.site }} (opens in new tab)'>
