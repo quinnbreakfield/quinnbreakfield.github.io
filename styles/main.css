@@ -142,6 +142,10 @@ section {
 }
 
 .card-info {
+    display: flex;
+    flex-flow: column;
+    row-gap: clamp(.5rem, 3cqi, 1rem);
+
     position: absolute;
     inset: auto 0 0;
     padding: var(--card-inset);
@@ -149,15 +153,16 @@ section {
     background: var(--light);
     transform: translateY(100%);
     
-    transition: transform var(--anim-time) var(--ease);
+    transition-property: transform, color;
+    transition: var(--anim-time) var(--ease);
     z-index: 2;
 }
 
 .card-item:is(:hover, :focus-visible, :has(:focus-visible)) .item-preview { opacity: 1; }
 .card-item:is(:hover, :focus-visible, :has(:focus-visible)) .card-info { transform: none; }
 
-.card-item h3 { font-size: clamp(1.5rem, 8cqi, 3rem); line-height: 1.2; }
-.card-item ul { font-size: clamp(0.8rem, 4cqi, 1.4rem); }
+.card-item h3 { font-size: clamp(1.5rem, 8.5cqi, 3rem); line-height: 1.1; }
+.card-item ul { font-size: clamp(0.8rem, 4cqi, 1.4rem); line-height: 1.3; }
 
 .item-preview {
     position: absolute;
@@ -457,7 +462,7 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
 @media (hover: none) {
     .item-graphic { display: none; }
     .item-preview { opacity: 1; }
-    .card-info { transform: none; }
+    .card-info { transform: none; background: var(--silver); }
 }
 
 /* Reduced motion || non-hover devices */
