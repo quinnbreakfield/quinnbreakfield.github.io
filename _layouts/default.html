@@ -28,13 +28,14 @@
 
         <link rel='stylesheet' href='/styles/main.css'>
         <link rel='preload' href='/resources/fonts/inter-latin.woff2' as='font' type='font/woff2' crossorigin>
+        <link rel='preload' href='/resources/fonts/GeistMono.woff2' as='font' type='font/woff2' crossorigin>
 
-        <script src='/scripts/header.js' defer></script>
-        <script src='/scripts/reveal.js' defer></script>
-        <script src='/scripts/scramble.js' defer></script>
+        <script type='module' src='/scripts/header.js'></script>
+        <script type='module' src='/scripts/reveal.js'></script>
+        <script type='module' src='/scripts/scramble.js'></script>
         {% if eleventy.env.runMode != 'build' %}
             <link rel='stylesheet' href='/styles/debug.css'>
-            <script src='/scripts/debug.js' defer></script>
+            <script type='module' src='/scripts/debug.js'></script>
         {% endif %}
     </head>
     <body>
@@ -42,7 +43,7 @@
         {% include 'icons.svg' %}
 
         <!-- Content -->
-        <main id='content'>{{ content }}</main>
+        <main>{{ content }}</main>
 
     </body>
 </html>

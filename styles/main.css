@@ -38,10 +38,12 @@
     --anim-time: 200ms;
     --ease: cubic-bezier(0, 0.55, 0.45, 1);
 
-    --content-width: 160rem;
-    --regular-gap: clamp(1.25rem, 7.5vw - 2.5rem, 2rem);
-    --section-gap: clamp(4rem, 20vw - 6rem, 6rem);
-    --base-font-size: clamp(1rem, 4vw - 2rem, 1.4rem);
+    --content-width: 120rem;
+
+    /* Properties transition over 30rem --> 50rem */
+    --regular-gap: clamp(1.25rem, 3.75vw + 0.125rem, 2rem);
+    --section-gap: clamp(4rem, 20vw - 2rem, 8rem);
+    --base-font-size: clamp(1rem, 2vw + 0.4rem, 1.4rem);
 }
 
 *, *::before, *::after { box-sizing: inherit; }
@@ -131,50 +133,23 @@ section {
 }
 
 .card-item {
-    --card-inset: 1.5rem;
-
     container-type: inline-size;
     position: relative;
-    aspect-ratio: 0.9;
-
-    background: var(--silver);
-    overflow: clip;
 }
 
 .card-info {
     display: flex;
     flex-flow: column;
     row-gap: clamp(.5rem, 3cqi, 1rem);
-
-    position: absolute;
-    inset: auto 0 0;
-    padding: var(--card-inset);
-
-    background: var(--light);
-    transform: translateY(100%);
-    
-    transition-property: transform, color;
-    transition: var(--anim-time) cubic-bezier(0, 0.55, 0.45, 1);
-    z-index: 2;
+    margin-block: calc(var(--regular-gap) * 0.75);
 }
 
-.card-item:is(:hover, :focus-visible, :has(:focus-visible)) .item-preview { opacity: 1; }
-.card-item:is(:hover, :focus-visible, :has(:focus-visible)) .card-info { transform: none; }
+.card-item h3 { font-size: clamp(2rem, 8cqi, 3rem); line-height: 1.1; }
+.card-item ul { font-size: clamp(0.9rem, 4.5cqi, 1.4rem); line-height: 1.3; }
 
-.card-item h3 { font-size: clamp(1.5rem, 8.5cqi, 3rem); line-height: 1.1; }
-.card-item ul { font-size: clamp(0.8rem, 4cqi, 1.4rem); line-height: 1.3; }
-
-.item-preview {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-
-    z-index: 1;
-    opacity: 0;
-    transition: opacity var(--anim-time) var(--ease);
+.item-media {
+    position: relative;
+    background: var(--silver);
 }
 
 .item-graphic {
@@ -188,13 +163,25 @@ section {
     filter: drop-shadow(0 0 1rem color-mix(in srgb, var(--grey), transparent 50%));
 }
 
-.card-item .btn-circular {
-    --size: max(6cqi, 2.75rem);
+.item-preview {
+    display: block;
+    position: relative;
 
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 0.7;
+
+    mask: linear-gradient(black, black) 50% 50% / 0% 100% no-repeat;
+    transition: mask-size calc(var(--anim-time) * 1.5) var(--ease);
+}
+
+.card-item:is(:hover, :focus-visible, :has(:focus-visible)) .item-preview { mask-size: 100% 100%; }
+
+.card-item .btn-icon {
     position: absolute;
-    top: var(--card-inset);
-    right: var(--card-inset);
-    z-index: 2;
+    top: 1rem;
+    right: 1rem;
 
     background: var(--light);
     color: var(--deep);
@@ -208,7 +195,6 @@ section {
     display: flex;
     flex-flow: column;
     gap: var(--regular-gap);
-    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
     overflow: clip;
 }
 
@@ -243,10 +229,7 @@ section {
     max-width: 40rem;
     min-height: 12rem;
 
-    padding:
-        calc(var(--regular-gap) + var(--quote-size) * 0.32)
-        var(--regular-gap)
-        calc(var(--regular-gap) + 1rem);
+    padding: calc(var(--regular-gap) + 1rem) var(--regular-gap);
     background: var(--silver);
 }
 
@@ -281,7 +264,7 @@ blockquote, figure { margin: 0; }
         BUTTONS
 =================================== */
 
-.btn-circular {
+.btn-icon {
     --size: 2.75rem;
 
     display: flex;
@@ -292,24 +275,22 @@ blockquote, figure { margin: 0; }
     height: var(--size);
     padding: 0;
 
-    border-radius: 50%;
     border: none;
     background: var(--silver);
     color: var(--deep);
-    text-decoration: none;
 
     transition: var(--anim-time) var(--ease);
     transition-property: background-color, opacity;
 }
 
-.btn-circular[aria-disabled='true'] {
+.btn-icon[aria-disabled='true'] {
     opacity: 0.35;
     cursor: default;
 }
 
-.btn-circular:focus-visible { outline-offset: -4px; }
+.btn-icon:focus-visible { outline-offset: -4px; }
 
-.btn-circular svg {
+.btn-icon svg {
     display: block;
     width: 45%;
     height: 45%;
@@ -363,13 +344,13 @@ header :focus-visible { outline-color: var(--light); }
     to { transform: translateY(32%); }
 }
 
-h2.fx-scramble { width: fit-content; }
+.fx-scramble { width: fit-content; }
 
 .reveal-word, .reveal-letter { display: inline-block; }
 .reveal-word { white-space: nowrap; }
 
 @keyframes reveal {
-    from { opacity: 0; transform: translateY(.8rem); filter: blur(.5rem); }
+    from { visibility: hidden; transform: translateX(2rem); }
 }
 
 /* ===================================
@@ -380,6 +361,7 @@ h2.fx-scramble { width: fit-content; }
     display: flex;
     column-gap: 0.8rem;
     margin-inline: -0.3rem;
+    line-height: 2.2;
 }
 
 ul a, header a {
@@ -391,17 +373,18 @@ ul a, header a {
 =================================== */
 
 h1, h2, h3, p { margin: 0; }
-h1, h2 { line-height: 1.1; }
-p, h3 { line-height: 1.5; }
+h1, h2, h3, .text-mono { line-height: 1.1; }
+p { line-height: 1.5; }
 h1, h3 { text-wrap: balance; }
 p, a, h2 { font-size: var(--base-font-size); text-wrap: pretty; }
 
-h1 { font-weight: 500; font-size: clamp(3rem, 6.50vw, 7rem); max-width: 24ch; }
-h2 { font-weight: 400; font-family: 'Geist Mono', monospace; }
-h3 { font-weight: 450; font-size: clamp(2rem, 6vw, 6rem); }
+h1 { font-weight: 500; font-size: clamp(3rem, 6.50vw, 6rem); }
+h2 { font-weight: 400; color: var(--grey); }
+h3 { font-weight: 450; font-size: clamp(2rem, 5.5vw, 5rem); }
 
 a { text-decoration: none; color: var(--deep); padding: .3rem; }
-ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
+ul { list-style: none; padding: 0; margin: 0; }
+h2, .text-mono { font-family: 'Geist Mono', monospace; }
 .text-grey { color: var(--grey); }
 
 ::selection { background: color-mix(in srgb, var(--grey), transparent 50%); }
@@ -413,7 +396,7 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
 /* Full motion */
 /* Shows parallax, hero text reveal, and marquee scrolling */
 @media (prefers-reduced-motion: no-preference) {
-    html, .layout-marquee { scroll-behavior: smooth; }
+    .layout-marquee { scroll-behavior: smooth; }
 
     .parallax-item {
         --fade: fade 2s cubic-bezier(0.5, 1, 0.89, 1) backwards;
@@ -448,8 +431,8 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
 /* Hover-supported devices */
 /* Defines transitions for elements on hover */
 @media (hover: hover) {
-    .btn-circular:not([aria-disabled='true']):hover { background: var(--silver-tint); }
-    .card-item .btn-circular:hover { background: var(--light-tint); }
+    .btn-icon:not([aria-disabled='true']):hover { background: var(--silver-tint); }
+    .card-item .btn-icon:hover { background: var(--light-tint); }
 
     .marquee-row:hover { animation-play-state: paused; }
 
@@ -458,11 +441,10 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
 }
 
 /* Touch, non-hover devices */
-/* Reveals all cards */
+/* Shows all previews */
 @media (hover: none) {
     .item-graphic { display: none; }
-    .item-preview { opacity: 1; }
-    .card-info { transform: none; background: var(--silver); }
+    .item-preview { mask: none; aspect-ratio: 1; }
 }
 
 /* Reduced motion || non-hover devices */
@@ -470,7 +452,7 @@ ul { list-style: none; padding: 0; margin: 0; line-height: 2.2; }
 @media (hover: none), (prefers-reduced-motion: reduce) {
     .only-complete { display: none; }
 
-    .layout-marquee { flex-flow: row; mask-image: none; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+    .layout-marquee { flex-flow: row; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
     .marquee-row { animation: none; padding: 0; }
     .marquee-group[aria-hidden='true'] { display: none; }
     .marquee-item { width: 75vw; scroll-snap-align: start; }

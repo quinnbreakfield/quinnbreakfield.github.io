@@ -1,10 +1,13 @@
 {% for project in projects %}
-<article class='card-item'{% unless project.link %} tabindex='0'{% endunless %}>
+<article class='card-item' aria-labelledby='project-{{ project.thumbnail }}'{% unless project.link %} tabindex='0'{% endunless %}>
 
-    <img class='item-preview' src='/resources/images/thumbnail-{{ project.thumbnail }}.webp' width='1080' height='1080' alt='' loading='lazy'>
+    <div class='item-media'>
+        <img class='item-graphic' src='/resources/images/graphic-{{ project.graphic.id }}.webp' width='{{ project.graphic.width }}' height='{{ project.graphic.height }}' alt='' loading='lazy' draggable='false'>
+        <img class='item-preview' src='/resources/images/thumbnail-{{ project.thumbnail }}.webp' width='1080' height='1080' alt='' loading='lazy'>
+    </div>
 
     <div class='card-info'>
-        <h3>{{ project.title | escape }}</h3>
+        <h3 id='project-{{ project.thumbnail }}'>{{ project.title | escape }}</h3>
         {% if project.tags %}
         <ul class='flex-tags' role='list'>
             <li>{{ project.year }}</li>
@@ -16,12 +19,10 @@
     </div>
 
     {% if project.link %}
-    <a class='btn-circular' href='{{ project.link.url | escape }}' target='_blank' rel='noopener noreferrer' aria-label='{{ project.link.action }} {{ project.title | escape }} on {{ project.link.site }} (opens in new tab)'>
+    <a class='btn-icon' href='{{ project.link.url | escape }}' target='_blank' rel='noopener noreferrer' aria-label='{{ project.link.action }} {{ project.title | escape }} on {{ project.link.site }} (opens in new tab)'>
         <svg aria-hidden='true'><use href='#i-open'></use></svg>
     </a>
     {% endif %}
-
-    <img class='item-graphic' src='/resources/images/graphic-{{ project.graphic.id }}.webp' width='{{ project.graphic.width }}' height='{{ project.graphic.height }}' alt='' loading='lazy' draggable='false'>
 
 </article>
 
