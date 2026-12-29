@@ -244,6 +244,7 @@ section {
     right: var(--quote-inset);
     text-align: right;
     font-size: min(var(--base-font-size), 1.2rem);
+    font-family: "Archivo Mono", monospace;
 }
 
 blockquote, figure { margin: 0; }
