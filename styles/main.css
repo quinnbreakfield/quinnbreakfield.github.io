@@ -3,24 +3,17 @@
 =================================== */
 
 @font-face {
-    font-family: 'Geist Mono';
+    font-family: 'Archivo';
     font-weight: 400 500;
     font-display: swap;
-    src: url('../resources/fonts/GeistMono.woff2') format('woff2');
+    src: url('../resources/fonts/Archivo.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Geist Serif';
-    font-weight: 400;
-    font-display: swap;
-    src: url('../resources/fonts/GeistSerif.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Inter';
+    font-family: 'Chivo Mono';
     font-weight: 400 500;
     font-display: swap;
-    src: url('../resources/fonts/inter-latin.woff2') format('woff2');
+    src: url('../resources/fonts/ChivoMono.woff2') format('woff2');
 }
 
 /* ===================================
@@ -29,21 +22,21 @@
 
 :root {
     --deep: #1a1a1a;
-    --grey: #686F78;
+    --grey: #686f78;
     --silver: #f3f6f8;
     --light: #ffffff;
     --silver-tint: color-mix(in srgb, var(--silver), black 10%);
     --light-tint: color-mix(in srgb, var(--light), black 10%);
 
     --anim-time: 200ms;
-    --ease: cubic-bezier(0, 0.55, 0.45, 1);
+    --ease: cubic-bezier(0, .55, .45, 1);
 
     --content-width: 120rem;
 
     /* Properties transition over 30rem --> 50rem */
-    --regular-gap: clamp(1.25rem, 3.75vw + 0.125rem, 2rem);
+    --regular-gap: clamp(1.25rem, 3.75vw + .125rem, 2rem);
     --section-gap: clamp(4rem, 20vw - 2rem, 8rem);
-    --base-font-size: clamp(1rem, 2vw + 0.4rem, 1.4rem);
+    --base-font-size: clamp(1rem, 2vw + .4rem, 1.4rem);
 }
 
 *, *::before, *::after { box-sizing: inherit; }
@@ -56,7 +49,7 @@ body {
 
     background: var(--light);
     color: var(--deep);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Archivo', sans-serif;
 }
 
 main {
@@ -101,6 +94,7 @@ section {
     display: flex;
     flex-wrap: wrap;
     column-gap: 2rem;
+    row-gap: 1rem;
     justify-content: space-between;
     align-items: flex-end;
 }
@@ -108,13 +102,13 @@ section {
 .flex-tags {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 0.4rem;
+    column-gap: .4rem;
 }
 
 .flex-tags li {
     display: flex;
     align-items: center;
-    column-gap: 0.4rem;
+    column-gap: .4rem;
 }
 
 .flex-tags li:not(:first-child)::before {
@@ -141,11 +135,11 @@ section {
     display: flex;
     flex-flow: column;
     row-gap: clamp(.5rem, 3cqi, 1rem);
-    margin-block: calc(var(--regular-gap) * 0.75);
+    margin-block: var(--regular-gap);
 }
 
-.card-item h3 { font-size: clamp(2rem, 8cqi, 3rem); line-height: 1.1; }
-.card-item ul { font-size: clamp(0.9rem, 4.5cqi, 1.4rem); line-height: 1.3; }
+.card-item h3 { font-size: clamp(1.8rem, 8cqi, 3rem); }
+.card-item ul { font-size: clamp(.9rem, 4.5cqi, 1.4rem); }
 
 .item-media {
     position: relative;
@@ -170,7 +164,7 @@ section {
     width: 100%;
     height: auto;
     object-fit: cover;
-    aspect-ratio: 0.7;
+    aspect-ratio: .7;
 
     mask: linear-gradient(black, black) 50% 50% / 0% 100% no-repeat;
     transition: mask-size calc(var(--anim-time) * 1.5) var(--ease);
@@ -201,7 +195,6 @@ section {
 .marquee-row,
 .marquee-group {
     display: flex;
-    flex-flow: row;
     column-gap: var(--regular-gap);
     flex-shrink: 0;
 }
@@ -225,11 +218,10 @@ section {
     position: relative;
     flex-shrink: 0;
 
-    min-width: 10rem;
     max-width: 40rem;
     min-height: 12rem;
 
-    padding: calc(var(--regular-gap) + 1rem) var(--regular-gap);
+    padding: calc(var(--regular-gap) + 2rem) var(--regular-gap);
     background: var(--silver);
 }
 
@@ -241,10 +233,10 @@ section {
 
 .marquee-item p::before {
     content: '\201C';
+    content: '\201C' / '';
     top: var(--quote-inset);
     left: var(--quote-inset);
     font-size: var(--quote-size);
-    font-family: 'Geist Serif', serif;
 }
 
 .marquee-item figcaption {
@@ -252,7 +244,6 @@ section {
     right: var(--quote-inset);
     text-align: right;
     font-size: min(var(--base-font-size), 1.2rem);
-    font-family: 'Geist Mono', monospace;
 }
 
 blockquote, figure { margin: 0; }
@@ -265,14 +256,12 @@ blockquote, figure { margin: 0; }
 =================================== */
 
 .btn-icon {
-    --size: 2.75rem;
-
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: var(--size);
-    height: var(--size);
+    width: 2.75rem;
+    aspect-ratio: 1;
     padding: 0;
 
     border: none;
@@ -284,14 +273,13 @@ blockquote, figure { margin: 0; }
 }
 
 .btn-icon[aria-disabled='true'] {
-    opacity: 0.35;
+    opacity: .35;
     cursor: default;
 }
 
 .btn-icon:focus-visible { outline-offset: -4px; }
 
 .btn-icon svg {
-    display: block;
     width: 45%;
     height: 45%;
     fill: currentColor;
@@ -301,7 +289,7 @@ blockquote, figure { margin: 0; }
         HERO, EFFECTS
 =================================== */
 
-header a { margin-inline: -0.3rem; color: inherit; }
+header a { margin-inline: -.3rem; color: inherit; }
 header :focus-visible { outline-color: var(--light); }
 
 .fx-parallax {
@@ -315,7 +303,7 @@ header :focus-visible { outline-color: var(--light); }
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(rgb(0 0 0 / 0.40), rgb(0 0 0 / 0.80));
+    background: linear-gradient(rgb(0 0 0 / .4), rgb(0 0 0 / .8));
     pointer-events: none;
 }
 
@@ -331,11 +319,11 @@ header :focus-visible { outline-color: var(--light); }
     background: black;
 }
 
-@keyframes fade {
-    from { filter: brightness(0%); scale: 1.05; }
+@keyframes brighten {
+    from { filter: brightness(0); scale: 1.05; }
 }
 
-@keyframes show {
+@keyframes fade {
     from { opacity: 0; }
 }
 
@@ -354,18 +342,13 @@ header :focus-visible { outline-color: var(--light); }
 }
 
 /* ===================================
-        FOOTER
+        CONTACT
 =================================== */
 
 #contact ul {
     display: flex;
-    column-gap: 0.8rem;
-    margin-inline: -0.3rem;
-    line-height: 2.2;
-}
-
-ul a, header a {
-    transition: color var(--ease) var(--anim-time);
+    column-gap: .8rem;
+    margin-inline: -.3rem;
 }
 
 /* ===================================
@@ -378,13 +361,13 @@ p { line-height: 1.5; }
 h1, h3 { text-wrap: balance; }
 p, a, h2 { font-size: var(--base-font-size); text-wrap: pretty; }
 
-h1 { font-weight: 500; font-size: clamp(3rem, 6.50vw, 6rem); }
+h1 { font-weight: 500; font-size: clamp(3rem, 6.5vw, 6rem); }
 h2 { font-weight: 400; color: var(--grey); }
 h3 { font-weight: 450; font-size: clamp(2rem, 5.5vw, 5rem); }
 
-a { text-decoration: none; color: var(--deep); padding: .3rem; }
+a { text-decoration: none; color: var(--deep); padding: .3rem; transition: color var(--anim-time) var(--ease); }
 ul { list-style: none; padding: 0; margin: 0; }
-h2, .text-mono { font-family: 'Geist Mono', monospace; }
+h2, .text-mono { font-family: 'Chivo Mono', monospace; font-variant-ligatures: none; }
 .text-grey { color: var(--grey); }
 
 ::selection { background: color-mix(in srgb, var(--grey), transparent 50%); }
@@ -399,13 +382,13 @@ h2, .text-mono { font-family: 'Geist Mono', monospace; }
     .layout-marquee { scroll-behavior: smooth; }
 
     .parallax-item {
-        --fade: fade 2s cubic-bezier(0.5, 1, 0.89, 1) backwards;
-        animation: var(--fade);
+        --brighten: brighten 2s cubic-bezier(.5, 1, .89, 1) backwards;
+        animation: var(--brighten);
     }
 
     @supports (animation-timeline: view()) {
         .parallax-item {
-            animation: parallax linear both, var(--fade);
+            animation: parallax linear both, var(--brighten);
             animation-timeline: view(), auto;
         }
     }
@@ -414,7 +397,7 @@ h2, .text-mono { font-family: 'Geist Mono', monospace; }
     .layout-marquee.anim-paused .marquee-row { animation-play-state: paused; }
     .anim-reverse { animation-direction: reverse; }
 
-    .fx-reveal { animation: show 100ms var(--ease) backwards; }
+    .fx-reveal { animation: fade 100ms var(--ease) backwards; }
     .reveal-letter {
         animation: reveal 600ms var(--ease) backwards;
         animation-delay: calc(var(--i) * 20ms);
@@ -444,13 +427,13 @@ h2, .text-mono { font-family: 'Geist Mono', monospace; }
 /* Shows all previews */
 @media (hover: none) {
     .item-graphic { display: none; }
-    .item-preview { mask: none; aspect-ratio: 1; }
+    .item-preview { mask: none; }
 }
 
 /* Reduced motion || non-hover devices */
 /* Converts the marquee layout into a scrollable carousel */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-    .only-complete { display: none; }
+    .only-marquee { display: none; }
 
     .layout-marquee { flex-flow: row; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
     .marquee-row { animation: none; padding: 0; }
@@ -461,7 +444,7 @@ h2, .text-mono { font-family: 'Geist Mono', monospace; }
 /* Full motion && hover-supported devices */
 /* Hides the carousel arrows */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .only-incomplete { display: none; }
+    .only-carousel { display: none; }
 }
 
 /* Responsive grid */
